@@ -4,44 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Reviews admin · HypeNook</title>
+<title>Admin · HypeNook</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  :root { --green:#103430; --ink:#f5f4f0; --card:#fff; --line:rgba(16,52,48,.16); --muted:rgba(16,52,48,.64); --danger:#b3412b; --ok:#1d7a5f; }
+  :root { --green:#103430; --ink:#f5f4f0; --card:#fff; --line:rgba(16,52,48,.16); --muted:rgba(16,52,48,.64); --danger:#b3412b; --ok:#1d7a5f; --warn:#c98a1b; }
   * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--ink); color:var(--green); font:15px/1.5 'Inter','Helvetica Neue',Arial,sans-serif; }
-  .wrap { max-width:880px; margin:0 auto; padding:32px 20px 80px; }
+  .wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
   header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
-  header img { height:32px; }
+  .brand { display:inline-flex; align-items:center; gap:10px; }
+  .brand img { display:block; height:30px; width:auto; }
+  .brand img + img { height:22px; }
   h1 { font:800 28px/1.1 'Archivo','Helvetica Neue',Arial,sans-serif; text-transform:uppercase; letter-spacing:-.01em; margin:0; }
-  .btn { appearance:none; border:1px solid var(--green); background:var(--green); color:var(--ink); padding:10px 18px; font:600 12px/1 inherit; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .btn { appearance:none; border:1px solid var(--green); background:var(--green); color:var(--ink); padding:10px 18px; font:600 12px/1 'Inter','Helvetica Neue',Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
   .btn--ghost { background:transparent; color:var(--green); border-color:var(--line); }
   .btn--danger { background:transparent; color:var(--danger); border-color:var(--danger); }
+  .btn--wa { background:#1f8a4c; border-color:#1f8a4c; }
+  .btn--sm { padding:8px 12px; font-size:11px; }
   .btn:disabled { opacity:.5; cursor:wait; }
-  .input { width:100%; padding:12px 14px; border:1px solid var(--line); background:#fff; font:inherit; color:inherit; }
+  .input, select { padding:11px 14px; border:1px solid var(--line); background:#fff; font:inherit; color:inherit; }
+  .input { width:100%; }
   .login { max-width:380px; margin:12vh auto 0; background:var(--card); border:1px solid var(--line); padding:28px; display:grid; gap:14px; }
-  .tabs { display:flex; gap:8px; margin-bottom:18px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; align-items:center; }
   .tabs button[aria-pressed="true"] { background:var(--green); color:var(--ink); border-color:var(--green); }
+  .sections { border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:24px; }
+  .badge { display:inline-block; min-width:20px; padding:3px 7px; border-radius:999px; background:var(--danger); color:#fff; font-size:11px; letter-spacing:0; line-height:1.1; text-align:center; }
+  .badge:empty { display:none; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .toolbar .input { flex:1 1 240px; width:auto; }
+  .summary { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:16px; color:var(--muted); }
+  .summary strong { color:var(--green); font:800 22px/1 'Archivo','Helvetica Neue',Arial,sans-serif; }
   .item { background:var(--card); border:1px solid var(--line); padding:20px; margin-bottom:12px; display:grid; gap:8px; }
+  .item.is-new { border-left:4px solid var(--danger); }
   .meta { color:var(--muted); font-size:13px; }
   .stars { color:#c9a227; letter-spacing:2px; }
   .title { font-weight:700; }
   .text { white-space:pre-wrap; margin:0; }
-  .actions { display:flex; gap:8px; margin-top:6px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; align-items:center; }
   .photos { display:flex; gap:8px; flex-wrap:wrap; }
   .photos a { display:block; width:120px; height:120px; border:1px solid var(--line); background:var(--ink); }
   .photos img { width:100%; height:100%; object-fit:cover; display:block; }
-  .msg { min-height:1.4em; font-size:14px; }
+  .msg { min-height:1.4em; font-size:14px; margin:0 0 10px; }
   .msg.err { color:var(--danger); } .msg.ok { color:var(--ok); }
   .empty { color:var(--muted); padding:40px 0; text-align:center; }
+  .o-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+  .o-num { font:800 18px/1.2 'Archivo','Helvetica Neue',Arial,sans-serif; letter-spacing:.02em; }
+  .o-total { font-weight:700; font-size:17px; }
+  .pill { display:inline-block; padding:4px 9px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--line); }
+  .pill.s-new { background:var(--danger); color:#fff; border-color:var(--danger); }
+  .pill.s-confirmed { background:#e7efe9; }
+  .pill.s-shipped { background:#e6ecf5; }
+  .pill.s-delivered { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .pill.s-cancelled { color:var(--muted); text-decoration:line-through; }
+  .pill.pay-awaiting_payment { border-color:var(--warn); color:var(--warn); }
+  .pill.pay-paid { border-color:var(--ok); color:var(--ok); }
+  .pill.pay-payment_failed { border-color:var(--danger); color:var(--danger); }
+  details > summary { cursor:pointer; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:4px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:12px; }
+  .grid h4 { margin:0 0 4px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .grid p { margin:0; }
+  table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  tfoot td { border-bottom:0; }
+  tfoot tr:last-child td { font-weight:700; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><a href="index.html"><img src="assets/img/logo-wordmark.svg" alt="HypeNook"></a><button class="btn btn--ghost" id="logout" hidden>Log out</button></header>
+  <header>
+    <a class="brand" href="index.html" aria-label="HypeNook — home"><img src="assets/img/logo-mark.svg" alt=""><img src="assets/img/logo-wordmark-dark.svg" alt="HypeNook"></a>
+    <button class="btn btn--ghost" id="logout" hidden>Log out</button>
+  </header>
 
   <form class="login" id="login" autocomplete="on">
-    <h1>Reviews admin</h1>
+    <h1>Admin</h1>
     <label for="pw">Admin password</label>
     <input class="input" id="pw" type="password" autocomplete="current-password" required>
     <button class="btn" type="submit">Log in</button>
@@ -49,24 +88,49 @@
   </form>
 
   <main id="panel" hidden>
-    <h1 style="margin-bottom:18px">Reviews</h1>
-    <div class="tabs">
-      <button class="btn btn--ghost" data-status="pending" aria-pressed="true">Pending</button>
-      <button class="btn btn--ghost" data-status="approved" aria-pressed="false">Approved</button>
+    <div class="tabs sections">
+      <button class="btn btn--ghost" data-section="orders" aria-pressed="true">Orders <span class="badge" id="newBadge"></span></button>
+      <button class="btn btn--ghost" data-section="reviews" aria-pressed="false">Reviews</button>
       <button class="btn btn--ghost" id="refresh" style="margin-left:auto">Refresh</button>
     </div>
     <p class="msg" id="msg" role="status"></p>
-    <div id="list"></div>
+
+    <section id="ordersView">
+      <div class="summary"><strong id="newCount">0</strong><span id="newLabel">new orders waiting</span></div>
+      <form class="toolbar" id="search" role="search">
+        <input class="input" id="q" type="search" placeholder="Search order number or phone" aria-label="Search order number or phone">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="new">New</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div id="orders"></div>
+    </section>
+
+    <section id="reviewsView" hidden>
+      <div class="tabs">
+        <button class="btn btn--ghost" data-status="pending" aria-pressed="true">Pending</button>
+        <button class="btn btn--ghost" data-status="approved" aria-pressed="false">Approved</button>
+      </div>
+      <div id="list"></div>
+    </section>
   </main>
 </div>
 <script>
 (function () {
   'use strict';
-  var KEY = 'hn_admin_pw', status = 'pending';
+  var KEY = 'hn_admin_pw', status = 'pending', section = 'orders';
+  var STATUSES = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+  var PAY = { cod: 'Cash on delivery', awaiting_payment: 'Awaiting payment', paid: 'Paid', payment_failed: 'Payment failed' };
   var $ = function (s) { return document.querySelector(s); };
   function pw() { return sessionStorage.getItem(KEY) || ''; }
-  function api(method, body, qs) {
-    return fetch('api/admin/reviews' + (qs || ''), {
+  function api(path, method, body) {
+    return fetch('api/admin/' + path, {
       method: method, cache: 'no-store',
       headers: { Authorization: 'Bearer ' + pw(), 'Content-Type': 'application/json', Accept: 'application/json' },
       body: body ? JSON.stringify(body) : undefined
@@ -81,8 +145,117 @@
   function msg(t, cls) { var m = $('#msg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function fmt(d) { var x = new Date(d); return isNaN(x) ? '' : x.toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function pkr(n) { return 'Rs. ' + Number(n || 0).toLocaleString('en-PK'); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function waNumber(phone) { var d = String(phone || '').replace(/\D/g, ''); return /^03\d{9}$/.test(d) ? '92' + d.slice(1) : d; }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var t = el('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } finally { t.remove(); }
+    return Promise.resolve();
+  }
 
-  function render(rows) {
+  /* ---------------- orders ---------------- */
+  function setNewCount(n) {
+    $('#newBadge').textContent = n ? String(n) : '';
+    $('#newCount').textContent = String(n);
+    $('#newLabel').textContent = n === 1 ? 'new order waiting' : 'new orders waiting';
+    document.title = (n ? '(' + n + ') ' : '') + 'Admin · HypeNook';
+  }
+  function info(h, lines) {
+    var d = el('div'); d.appendChild(el('h4', null, h));
+    lines.filter(Boolean).forEach(function (l) { d.appendChild(el('p', null, l)); });
+    return d;
+  }
+  function renderOrders(rows) {
+    var list = $('#orders'); list.innerHTML = '';
+    if (!rows.length) { list.appendChild(el('p', 'empty', $('#q').value.trim() || $('#statusFilter').value !== 'all' ? 'No orders match.' : 'No orders yet.')); return; }
+    rows.forEach(function (o) {
+      var it = el('article', 'item' + (o.status === 'new' ? ' is-new' : ''));
+
+      var head = el('div', 'o-head');
+      var left = el('div');
+      left.appendChild(el('div', 'o-num', o.order_number));
+      left.appendChild(el('div', 'meta', [fmt(o.created_at), o.customer_name, o.city].filter(Boolean).join(' · ')));
+      var right = el('div'); right.style.textAlign = 'right';
+      right.appendChild(el('div', 'o-total', pkr(o.total)));
+      var pills = el('div', 'actions'); pills.style.justifyContent = 'flex-end';
+      pills.appendChild(el('span', 'pill s-' + o.status, o.status));
+      pills.appendChild(el('span', 'pill pay-' + o.payment_status, PAY[o.payment_status] || o.payment_status));
+      right.appendChild(pills);
+      head.appendChild(left); head.appendChild(right);
+      it.appendChild(head);
+
+      // status + contact actions
+      var act = el('div', 'actions');
+      var sel = el('select'); sel.setAttribute('aria-label', 'Status of order ' + o.order_number);
+      STATUSES.forEach(function (s) { var op = el('option', null, cap(s)); op.value = s; if (s === o.status) op.selected = true; sel.appendChild(op); });
+      sel.onchange = function () {
+        var prev = o.status; sel.disabled = true;
+        api('orders', 'POST', { action: 'status', id: o.id, status: sel.value })
+          .then(function () { msg('Order ' + o.order_number + ' marked ' + sel.value + '.', 'ok'); loadOrders(); })
+          .catch(function (e) { sel.value = prev; sel.disabled = false; msg(e.message, 'err'); });
+      };
+      act.appendChild(sel);
+      var cp = el('button', 'btn btn--ghost btn--sm', 'Copy phone'); cp.type = 'button';
+      cp.onclick = function () { copy(o.phone).then(function () { cp.textContent = 'Copied ✓'; setTimeout(function () { cp.textContent = 'Copy phone'; }, 1500); }, function () { msg('Could not copy. Phone: ' + o.phone, 'err'); }); };
+      act.appendChild(cp);
+      var wa = el('a', 'btn btn--wa btn--sm', 'WhatsApp');
+      wa.href = 'https://wa.me/' + waNumber(o.phone) + '?text=' + encodeURIComponent('Hi ' + o.customer_name + ', this is HypeNook about your order ' + o.order_number + '.');
+      wa.target = '_blank'; wa.rel = 'noopener';
+      act.appendChild(wa);
+      var call = el('a', 'btn btn--ghost btn--sm', 'Call'); call.href = 'tel:' + o.phone;
+      act.appendChild(call);
+      it.appendChild(act);
+
+      // full details
+      var det = el('details');
+      det.appendChild(el('summary', null, 'Details'));
+      var g = el('div', 'grid');
+      g.appendChild(info('Customer', [o.customer_name, o.phone, o.email]));
+      g.appendChild(info('Delivery address', [o.address, o.city + ', ' + o.province + (o.postal_code ? ' ' + o.postal_code : '')]));
+      g.appendChild(info('Payment', o.payment_method === 'online' ? ['Online (bank transfer)', PAY[o.payment_status] || o.payment_status] : ['Cash on delivery']));
+      if (o.notes) g.appendChild(info('Customer notes', [o.notes]));
+      det.appendChild(g);
+
+      var tb = el('table');
+      var th = el('thead'), hr = el('tr');
+      [['Product'], ['Size'], ['Qty', 'num'], ['Price', 'num'], ['Total', 'num']].forEach(function (h) { hr.appendChild(el('th', h[1], h[0])); });
+      th.appendChild(hr); tb.appendChild(th);
+      var body = el('tbody');
+      (o.items || []).forEach(function (l) {
+        var tr = el('tr');
+        tr.appendChild(el('td', null, l.name || l.id));
+        tr.appendChild(el('td', null, l.size));
+        tr.appendChild(el('td', 'num', String(l.qty)));
+        tr.appendChild(el('td', 'num', pkr(l.unitPrice)));
+        tr.appendChild(el('td', 'num', pkr(l.lineTotal)));
+        body.appendChild(tr);
+      });
+      tb.appendChild(body);
+      var tf = el('tfoot');
+      [['Subtotal', pkr(o.subtotal)], ['Delivery', pkr(o.delivery)], o.discount ? ['Online discount', '− ' + pkr(o.discount)] : null, ['Total', pkr(o.total)]].filter(Boolean).forEach(function (r) {
+        var tr = el('tr'); var a = el('td', 'num', r[0]); a.colSpan = 4; tr.appendChild(a); tr.appendChild(el('td', 'num', r[1])); tf.appendChild(tr);
+      });
+      tb.appendChild(tf);
+      det.appendChild(tb);
+      if (o.updated_at && o.updated_at !== o.created_at) det.appendChild(el('p', 'meta', 'Last updated ' + fmt(o.updated_at)));
+      it.appendChild(det);
+
+      list.appendChild(it);
+    });
+  }
+  function loadOrders() {
+    var qs = '?status=' + encodeURIComponent($('#statusFilter').value) + '&q=' + encodeURIComponent($('#q').value.trim());
+    $('#orders').setAttribute('aria-busy', 'true');
+    return api('orders' + qs, 'GET').then(function (d) { setNewCount(d.newCount || 0); renderOrders(d.orders || []); })
+      .catch(function (e) { msg(e.message, 'err'); })
+      .then(function () { $('#orders').removeAttribute('aria-busy'); });
+  }
+
+  /* ---------------- reviews ---------------- */
+  function renderReviews(rows) {
     var list = $('#list'); list.innerHTML = '';
     if (!rows.length) { list.appendChild(el('p', 'empty', status === 'pending' ? 'No pending reviews.' : 'No approved reviews yet.')); return; }
     rows.forEach(function (r) {
@@ -107,27 +280,30 @@
       var act = el('div', 'actions');
       if (r.status === 'pending') {
         var ok = el('button', 'btn', 'Approve'); ok.type = 'button';
-        ok.onclick = function () { act_(ok, 'approve', r.id, 'Approved — it will show on the site within a minute.'); };
+        ok.onclick = function () { reviewAction(ok, 'approve', r.id, 'Approved — it will show on the site within a minute.'); };
         act.appendChild(ok);
       }
       var del = el('button', 'btn btn--danger', 'Delete'); del.type = 'button';
-      del.onclick = function () { if (confirm('Delete this review and its photos permanently?')) act_(del, 'delete', r.id, 'Deleted.'); };
+      del.onclick = function () { if (confirm('Delete this review and its photos permanently?')) reviewAction(del, 'delete', r.id, 'Deleted.'); };
       act.appendChild(del);
       it.appendChild(act);
       list.appendChild(it);
     });
   }
-  function act_(btn, action, id, done) {
+  function reviewAction(btn, action, id, done) {
     btn.disabled = true;
-    api('POST', { action: action, id: id }).then(function () { msg(done, 'ok'); load(); })
+    api('reviews', 'POST', { action: action, id: id }).then(function () { msg(done, 'ok'); loadReviews(); })
       .catch(function (e) { btn.disabled = false; msg(e.message, 'err'); });
   }
-  function load() {
+  function loadReviews() {
     $('#list').setAttribute('aria-busy', 'true');
-    return api('GET', null, '?status=' + status).then(function (d) { render(d.reviews); })
+    return api('reviews?status=' + status, 'GET').then(function (d) { renderReviews(d.reviews); })
       .catch(function (e) { msg(e.message, 'err'); })
       .then(function () { $('#list').removeAttribute('aria-busy'); });
   }
+
+  /* ---------------- shell ---------------- */
+  function load() { return section === 'orders' ? loadOrders() : loadReviews(); }
   function show(loggedIn) { $('#login').hidden = loggedIn; $('#panel').hidden = !loggedIn; $('#logout').hidden = !loggedIn; }
   function logout(why) { sessionStorage.removeItem(KEY); show(false); $('#loginMsg').textContent = why || ''; }
 
@@ -135,18 +311,41 @@
     e.preventDefault();
     sessionStorage.setItem(KEY, $('#pw').value);
     $('#loginMsg').textContent = '';
-    api('GET', null, '?status=pending').then(function (d) { show(true); $('#pw').value = ''; msg(''); render(d.reviews); })
-      .catch(function (err) { if (pw()) { sessionStorage.removeItem(KEY); $('#loginMsg').textContent = err.message; } });
+    var btn = $('#login button'); btn.disabled = true;
+    api('orders?status=all', 'GET')
+      .then(function (d) { show(true); $('#pw').value = ''; msg(''); setNewCount(d.newCount || 0); renderOrders(d.orders || []); })
+      .catch(function (err) {
+        if (!pw()) return; // wrong password: logout() already showed the message
+        if (/password|ADMIN_PASSWORD|Too many/i.test(err.message)) { sessionStorage.removeItem(KEY); $('#loginMsg').textContent = err.message; return; }
+        show(true); $('#pw').value = ''; msg(err.message, 'err'); // logged in, but orders couldn't load
+      })
+      .then(function () { btn.disabled = false; });
   });
   $('#logout').onclick = function () { logout(''); };
   $('#refresh').onclick = function () { msg(''); load(); };
+  $('#search').addEventListener('submit', function (e) { e.preventDefault(); msg(''); loadOrders(); });
+  $('#statusFilter').onchange = function () { msg(''); loadOrders(); };
+  document.querySelectorAll('[data-section]').forEach(function (b) {
+    b.onclick = function () {
+      section = b.getAttribute('data-section');
+      document.querySelectorAll('[data-section]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#ordersView').hidden = section !== 'orders';
+      $('#reviewsView').hidden = section !== 'reviews';
+      msg(''); load();
+    };
+  });
   document.querySelectorAll('[data-status]').forEach(function (b) {
     b.onclick = function () {
       status = b.getAttribute('data-status');
       document.querySelectorAll('[data-status]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      msg(''); load();
+      msg(''); loadReviews();
     };
   });
+  // keep the new-order count fresh while the page is open
+  setInterval(function () {
+    if (!pw() || document.hidden) return;
+    api('orders?count=new', 'GET').then(function (d) { setNewCount(d.newCount || 0); }).catch(function () {});
+  }, 60000);
   if (pw()) { show(true); load(); }
 })();
 </script>

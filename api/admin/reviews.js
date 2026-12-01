@@ -6,37 +6,16 @@
  * GET  /api/admin/reviews?status=pending|approved   → list reviews
  * POST /api/admin/reviews  { action: "approve" | "delete", id }   (delete also removes its photos)
  */
-var crypto = require('crypto');
 var http = require('../../lib/http.js');
 var db = require('../../lib/supabase.js');
+var admin = require('../../lib/admin.js');
 
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var FIELDS = 'id,product_id,name,city,rating,title,text,size,order_number,status,created_at';
 
-/* failed-login throttle (per warm instance) */
-var fails = new Map();
-function ipOf(req) { return String(req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || 'x').split(',')[0].trim(); }
-function locked(ip) { var f = fails.get(ip); return f && f.n >= 10 && Date.now() - f.t < 15 * 60 * 1000; }
-function fail(ip) {
-  var f = fails.get(ip); if (!f || Date.now() - f.t > 15 * 60 * 1000) f = { t: Date.now(), n: 0 };
-  f.n++; fails.set(ip, f); if (fails.size > 5000) fails.clear();
-}
-function sameSecret(a, b) {
-  var ha = crypto.createHash('sha256').update(String(a)).digest();
-  var hb = crypto.createHash('sha256').update(String(b)).digest();
-  return crypto.timingSafeEqual(ha, hb);
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return http.send(res, 405, { ok: false }); }
-  var pass = process.env.ADMIN_PASSWORD || '';
-  if (!pass) return http.send(res, 503, { ok: false, message: 'ADMIN_PASSWORD is not set on the server.' });
-  var ip = ipOf(req);
-  if (locked(ip)) return http.send(res, 429, { ok: false, message: 'Too many wrong passwords. Try again in 15 minutes.' });
-  var given = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  if (!given || !sameSecret(given, pass)) { fail(ip); return http.send(res, 401, { ok: false, message: 'Wrong password.' }); }
-  fails.delete(ip);
-  if (!db.configured()) return http.send(res, 503, { ok: false, message: 'SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set on the server.' });
+  if (!admin.authorize(req, res)) return;
 
   try {
     if (req.method === 'GET') {

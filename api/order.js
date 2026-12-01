@@ -5,7 +5,10 @@
  *
  * - Re-validates the customer and re-prices every item from the server-side
  *   catalog (assets/js/store.js). Client-sent prices are never trusted.
- * - COD: saves the order (ORDER_WEBHOOK_URL) and returns it.
+ * - Saves every order to Supabase (and ORDER_WEBHOOK_URL if set) — see lib/orders.js.
+ *   If nothing could store it, the order comes back as status "not_sent" and the
+ *   confirmation page asks the customer to send it on WhatsApp, so no order is lost.
+ * - COD: saves the order and returns it.
  * - Online: if a card/wallet gateway is configured, saves the order as
  *   "awaiting_payment" and returns the gateway's payment URL. Otherwise it is a
  *   bank transfer to STORE.BANK: the order is saved as "awaiting_payment" and the
@@ -56,16 +59,20 @@ module.exports = async function handler(req, res) {
       });
       order.payment = { provider: payments.provider(), providerRef: session.providerRef || null };
       var saved = await orders.saveOrder(order, 'order.created');
-      if (!saved.stored) console.warn('[order] ORDER_WEBHOOK_URL not set — online order not stored', order.orderNumber);
+      if (!saved.stored) {
+        // Never send a customer to pay for an order we couldn't record.
+        console.error('[order] online order not stored — payment redirect refused', order.orderNumber);
+        return http.send(res, 503, { ok: false, message: 'We couldn’t place your order right now. No payment has been taken. Please try again, choose Cash on Delivery, or order on WhatsApp.' });
+      }
       return http.send(res, 200, { ok: true, order: order, redirectUrl: session.redirectUrl });
     }
 
     if (pm === 'online') order.payment = { method: 'bank_transfer', bank: STORE.BANK.bank, iban: STORE.BANK.iban };
     var result = await orders.saveOrder(order, 'order.created');
     if (!result.stored) {
-      // Nowhere to store it: tell the browser honestly so the customer sends it on WhatsApp.
+      // Nowhere stored it: tell the browser honestly so the customer sends it on WhatsApp.
       order.status = 'not_sent';
-      console.warn('[order] ORDER_WEBHOOK_URL not set — customer asked to confirm on WhatsApp', order.orderNumber);
+      console.warn('[order] not stored (' + (orders.configured() ? 'save failed' : 'no store configured') + ') — customer asked to confirm on WhatsApp', order.orderNumber);
     }
     console.log('[order]', order.orderNumber, pm, totals.total);
     return http.send(res, 200, { ok: true, order: order });

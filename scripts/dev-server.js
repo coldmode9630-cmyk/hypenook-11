@@ -30,6 +30,7 @@ var ROUTES = {
   '/api/review': require('../api/review.js'),
   '/api/reviews': require('../api/reviews.js'),
   '/api/admin/reviews': require('../api/admin/reviews.js'),
+  '/api/admin/orders': require('../api/admin/orders.js'),
   '/api/payment/status': require('../api/payment/status.js'),
   '/api/payment/webhook': require('../api/payment/webhook.js')
 };

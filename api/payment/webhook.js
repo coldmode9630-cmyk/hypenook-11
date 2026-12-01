@@ -1,8 +1,8 @@
 'use strict';
 /**
  * POST /api/payment/webhook — called by the payment gateway (server-to-server).
- * Verifies the gateway signature, then forwards a "payment.updated" event to
- * ORDER_WEBHOOK_URL. An order is only treated as paid after this verification.
+ * Verifies the gateway signature, then records a "payment.updated" event
+ * (Supabase orders.payment_status and/or ORDER_WEBHOOK_URL). An order is only treated as paid after this verification.
  */
 var http = require('../../lib/http.js');
 var payments = require('../../lib/payments.js');
@@ -15,10 +15,9 @@ module.exports = async function handler(req, res) {
   var result = null;
   try { result = payments.verifyWebhook(raw, req.headers); } catch (e) { console.error('[webhook] verify error', e); }
   if (!result || !result.orderNumber) return http.send(res, 401, { ok: false, message: 'Invalid signature' });
-  try {
-    await orders.saveOrder({ orderNumber: result.orderNumber, status: result.paid ? 'paid' : 'payment_failed', payment: result, updatedAt: new Date().toISOString() }, 'payment.updated');
-  } catch (e) {
-    console.error('[webhook] could not forward', e);
+  var saved = await orders.saveOrder({ orderNumber: result.orderNumber, status: result.paid ? 'paid' : 'payment_failed', payment: result, updatedAt: new Date().toISOString() }, 'payment.updated');
+  if (!saved.stored) {
+    console.error('[webhook] could not record payment update', result.orderNumber);
     return http.send(res, 500, { ok: false }); // non-2xx so the gateway retries
   }
   return http.send(res, 200, { ok: true });

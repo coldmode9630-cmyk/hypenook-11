@@ -61,14 +61,20 @@ No secrets are used in the front-end files.
 
 ## Receiving orders
 
-Every order is POSTed as JSON to `ORDER_WEBHOOK_URL`:
-`{ "event": "order.created", "order": { orderNumber, createdAt, status, paymentMethod, customer, totals } }`
+Every order (COD and online) is saved to the Supabase **`orders`** table. Run `supabase/orders.sql` once in
+Supabase → SQL Editor (it uses the same `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` as reviews).
+Manage orders at **/admin.html → Orders** (same `ADMIN_PASSWORD`): newest first, full details, change status
+(new → confirmed → shipped → delivered / cancelled), search by order number or phone, copy the phone or open a
+WhatsApp chat. The red badge shows how many orders are still **new**.
 
-**Until `ORDER_WEBHOOK_URL` is set**, the site does *not* claim to have received an order. The confirmation page says
-"Action needed — not sent yet" and asks the customer to tap **Send order on WhatsApp**, which opens a chat with
-0336 8807765 containing the full order (items, sizes, totals, name, phone, address). Their bag is kept until then.
+`ORDER_WEBHOOK_URL` is optional: if set, every order is *also* POSTed there as JSON
+`{ "event": "order.created", "order": { orderNumber, createdAt, status, paymentMethod, customer, totals } }`.
 
-### Easiest option: Google Sheet + Apps Script (free)
+**If no destination stores the order** (Supabase down or not set up, and no webhook), the site does *not* claim to
+have received it. The confirmation page says "Action needed — not sent yet" and asks the customer to tap
+**Send order on WhatsApp**, which opens a chat with 0336 8807765 containing the full order. Their bag is kept until then.
+
+### Optional: also copy orders to a Google Sheet (Apps Script)
 1. Create a Google Sheet and open **Extensions → Apps Script**.
 2. Paste the script below, set `SECRET` to the same value as `ORDER_WEBHOOK_SECRET`, and save.
 3. Click **Deploy → New deployment → Web app**. Set "Execute as: Me" and "Who has access: Anyone". Copy the URL into `ORDER_WEBHOOK_URL`.

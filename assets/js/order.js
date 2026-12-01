@@ -15,7 +15,7 @@
   // re-derive totals from the catalog for display
   var t = S.computeTotals(order.totals.items, order.paymentMethod);
   var c = order.customer;
-  var waText = S.whatsappOrderText(t, { heading: 'Hi HypeNook! Please confirm my order.', orderNumber: order.orderNumber, customer: c });
+  var waText = S.whatsappOrderText(t, { heading: order.status === 'not_sent' ? 'Hi HypeNook! Please confirm my order.' : 'Hi HypeNook! I just placed this order on the website.', orderNumber: order.orderNumber, customer: c });
 
   var isBank = order.paymentMethod === 'online' && !(order.payment && order.payment.provider);
   var amount = S.formatPKR(t.total);
@@ -27,8 +27,8 @@
       text: '<strong>1.</strong> Transfer <strong>' + amount + '</strong> to the account below.<br><strong>2.</strong> Tap <strong>Send order on WhatsApp</strong> and attach your payment screenshot. We’ll confirm and dispatch once the payment is received.' };
     waPrimary = { href: S.whatsappLink(waText), label: 'Send order on WhatsApp', strong: true };
   } else if (isBank) {
-    st = { pill: '<span class="status-pill">Awaiting payment</span>', title: 'Order placed.<br>Now pay to confirm.',
-      text: 'Transfer <strong>' + amount + '</strong> to the account below, then send us the payment screenshot on WhatsApp with your order number. We’ll confirm and dispatch your order once the payment is received.' };
+    st = { pill: '<span class="status-pill ok">Order received ✓</span>', title: 'Order received.<br>Now pay to confirm.',
+      text: 'We’ve saved your order. Transfer <strong>' + amount + '</strong> to the account below, then send us the payment screenshot on WhatsApp with your order number. We’ll confirm and dispatch your order once the payment is received.' };
     waPrimary = { href: S.whatsappLink(S.bankTransferText({ orderNumber: order.orderNumber, totals: t, customer: c })), label: 'Send payment screenshot', strong: true };
   } else if (order.status === 'not_sent') {
     st = { pill: '<span class="status-pill">Action needed — not sent yet</span>', title: 'One last step.', text: 'Your order hasn’t reached us yet. Tap <strong>Send order on WhatsApp</strong> below — it opens a chat with your full order filled in. We’ll confirm it there.' };
@@ -36,7 +36,8 @@
   } else if (order.status === 'awaiting_payment') {
     st = { pill: '<span class="status-pill">Payment being confirmed</span>', title: 'Almost there.', text: 'Your order is placed and is waiting for confirmation from our payment provider. You’ll hear from us once your payment is confirmed. If you were charged but don’t hear from us, message us with your order number.' };
   } else {
-    st = { pill: '<span class="status-pill ok">Order received</span>', title: 'Thank you.<br>Order received.', text: 'We’ve received your order and will call or WhatsApp you on ' + H.esc(c.phone) + ' to confirm before dispatch. Pay in cash when it arrives.' };
+    st = { pill: '<span class="status-pill ok">Order received ✓</span>', title: 'Thank you.<br>Order received.', text: 'We’ve received your order and will call or WhatsApp you on ' + H.esc(c.phone) + ' to confirm before dispatch. Pay in cash when it arrives.' };
+    waPrimary = { href: S.whatsappLink(waText), label: 'Confirm on WhatsApp for faster processing', strong: false };
   }
 
   root.innerHTML =
