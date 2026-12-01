@@ -69,6 +69,40 @@
         { key: 'product2', alt: 'Female model leaning on a desk in the NOIR hoodie, front view with chest wordmark' },
         { key: 'product3', alt: 'Female model on a vintage phone wearing the NOIR hoodie, front view' }
       ]
+    },
+    {
+      id: 'mocha-quarter-zip-sweatshirt',
+      name: 'MOCHA Quarter-Zip Sweatshirt',
+      shortName: 'MOCHA Quarter-Zip',
+      price: 2699,
+      sizes: ['M', 'L', 'XL'],
+      isNew: true,
+      colour: 'Brown (chocolate)',
+      tagline: 'Deep chocolate brown. Chunky silver zip.',
+      description:
+        'A quarter-zip sweatshirt in deep chocolate brown, with a fold-over collar, a chunky silver metal zipper, dropped shoulders and ribbed cuffs and hem.',
+      details: [
+        'Fold-over collar',
+        'Chunky silver metal quarter-zip',
+        'Dropped shoulders',
+        'Ribbed cuffs and hem',
+        'Unisex — styled on him and her'
+      ],
+      // Shown on the product page: the photos are styled with items that are not sold.
+      note: 'Only the quarter-zip is included. Trousers and accessories are for styling.',
+      fit: 'Dropped shoulders',
+      fitNote: 'Cut with dropped shoulders for a relaxed look.',
+      sizeChart: null,
+      // images[0] = main / thumbnail; `hover` = shown when a product card is hovered
+      hover: 'quarterzip-2',
+      images: [
+        { key: 'quarterzip-1', alt: 'Male model in the chocolate-brown MOCHA quarter-zip sweatshirt, half-zipped, full-length view' },
+        { key: 'quarterzip-2', alt: 'Close-up of the MOCHA quarter-zip: fold-over collar and chunky silver metal zipper' },
+        { key: 'quarterzip-3', alt: 'Two models wearing the chocolate-brown MOCHA quarter-zip sweatshirt, front view' },
+        { key: 'quarterzip-4', alt: 'Two models in the MOCHA quarter-zip sweatshirt, one showing the back and collar' },
+        { key: 'quarterzip-5', alt: 'Close-up of the MOCHA quarter-zip ribbed hem and cuff in chocolate-brown' },
+        { key: 'quarterzip-6', alt: 'Close-up of hands at the silver zipper of the chocolate-brown MOCHA quarter-zip' }
+      ]
     }
   ];
 

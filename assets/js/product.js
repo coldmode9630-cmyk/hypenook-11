@@ -11,6 +11,7 @@
     return;
   }
   document.title = p.name + ' — ' + S.formatPKR(p.price) + ' | HypeNook';
+  setMeta(p);
 
   var state = { img: 0, size: null, qty: 1 };
   var onlineTotal = S.computeTotals([{ id: p.id, size: p.sizes[0], qty: 1 }], 'online').total;
@@ -31,10 +32,10 @@
     '<div class="buybox">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>' + H.esc(p.shortName) + '</span></nav>' +
       (p.isNew ? '<span class="card__badge" style="position:static;display:inline-block">New drop</span>' : '') +
-      '<h1 class="display" data-split data-hero>' + H.esc(p.name).replace('Graphic ', 'Graphic<br>') + '</h1>' +
+      '<h1 class="display" data-split data-hero>' + H.esc(p.name).replace('Graphic ', 'Graphic<br>').replace(/^MOCHA Quarter-Zip /, 'MOCHA<br><span style="white-space:nowrap">Quarter-Zip</span><br>') + '</h1>' +
       '<div class="buybox__price"><span>' + S.formatPKR(p.price) + '</span><small>Rs. 150 off when you pay online</small></div>' +
       '<div id="ratingBadge" class="rv-badge-wrap"></div>' +
-      '<p class="buybox__tag">“' + H.esc(p.tagline) + '”</p>' +
+      (p.tagline ? '<p class="buybox__tag">“' + H.esc(p.tagline) + '”</p>' : '') +
       '<div class="opt"><div class="opt__label"><span>Size <span id="sizeChosen" style="color:var(--muted)"></span></span><button type="button" id="sizeGuideBtn">Size guide</button></div>' +
         '<div class="sizes" id="sizes" role="radiogroup" aria-label="Select size" aria-describedby="sizeErr">' + p.sizes.map(function (s, i) {
           return '<button type="button" class="size" role="radio" aria-checked="false" tabindex="' + (i === 0 ? 0 : -1) + '" data-size="' + s + '">' + s + '</button>';
@@ -45,6 +46,7 @@
         '<button class="btn btn--block" type="button" id="addBtn"><span class="btn__label">Add to bag — <span id="addPrice">' + S.formatPKR(p.price) + '</span></span></button>' +
         '<button class="btn btn--green btn--block" type="button" id="buyBtn"><span class="btn__label">Buy now</span></button>' +
       '</div>' +
+      (p.note ? '<p class="notice pdp-note" style="margin-top:14px">' + H.esc(p.note) + '</p>' : '') +
       '<a class="wa-link" id="waLink" href="#" target="_blank" rel="noopener">' + H.ICON.wa + '<span>Order or ask on WhatsApp</span></a>' +
       '<div class="acc">' +
         '<details open><summary>Description</summary><div class="acc__body"><p style="margin-top:0">' + H.esc(p.description) + '</p><ul>' + p.details.map(function (d) { return '<li>' + H.esc(d) + '</li>'; }).join('') + '</ul></div></details>' +
@@ -66,13 +68,33 @@
       '<p style="color:var(--muted);font-size:13px;margin-top:14px">Measurements are of the garment laid flat.</p>';
   } else {
     guide = '<table class="table"><thead><tr><th>Size</th><th>Fit</th></tr></thead><tbody>' +
-      '<tr><td>S</td><td>Oversized, relaxed</td></tr><tr><td>M</td><td>Oversized, relaxed</td></tr><tr><td>L</td><td>Oversized, relaxed</td></tr><tr><td>XL</td><td>Oversized, relaxed</td></tr></tbody></table>';
+      p.sizes.map(function (s) { return '<tr><td>' + s + '</td><td>' + H.esc(p.fit || 'Oversized, relaxed') + '</td></tr>'; }).join('') + '</tbody></table>';
   }
-  guide += '<p style="margin-top:16px">This hoodie is cut oversized with dropped shoulders. For the intended relaxed look, take your usual size; size down for a closer fit.</p>' +
+  guide += '<p style="margin-top:16px">' + H.esc(p.fitNote || 'This hoodie is cut oversized with dropped shoulders. For the intended relaxed look, take your usual size; size down for a closer fit.') + '</p>' +
     '<p>Want exact measurements for your size? <a class="link-u" style="color:var(--off)" target="_blank" rel="noopener" href="' + S.whatsappLink('Hi HypeNook! Could you share the measurements for the ' + p.name + '?') + '">Ask us on WhatsApp</a>.</p>';
   H.$('#sizeGuideBody').innerHTML = guide;
   H.$('#sizeGuideInline').innerHTML = guide;
   H.$('#sizeGuideBtn').addEventListener('click', function () { H.openModal('sizeModal'); });
+
+  /* ---- per-product title, meta, Open Graph and JSON-LD ---- */
+  function setMeta(p) {
+    var site = 'https://www.hypenook.shop/';
+    var desc = p.name + ' by HypeNook — ' + p.description + ' ' + S.formatPKR(p.price) + ', sizes ' + p.sizes.join(', ') + '. Delivery all over Pakistan.';
+    var put = function (sel, attr, val) { var m = document.querySelector(sel); if (m) m.setAttribute(attr, val); };
+    put('meta[name="description"]', 'content', desc);
+    put('meta[property="og:title"]', 'content', document.title);
+    put('meta[property="og:description"]', 'content', desc);
+    put('meta[property="og:image"]', 'content', 'assets/img/' + p.images[0].key + '.jpg');
+    var ld = document.getElementById('productLd');
+    if (ld) ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.id,
+      brand: { '@type': 'Brand', name: 'HypeNook' },
+      image: p.images.map(function (im) { return site + 'assets/img/' + im.key + '.jpg'; }),
+      description: p.description, color: p.colour,
+      url: site + 'product.html?id=' + p.id,
+      offers: { '@type': 'Offer', priceCurrency: 'PKR', price: String(p.price), availability: 'https://schema.org/InStock', url: site + 'product.html?id=' + p.id, areaServed: 'PK' }
+    });
+  }
 
   /* ---- gallery with clip-path transition + zoom ---- */
   var stage = H.$('#stage'), busy = false;
