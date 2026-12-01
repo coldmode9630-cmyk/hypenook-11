@@ -11,7 +11,6 @@
     document.title = 'New Arrivals — HypeNook';
   }
   H.$(isNew ? '#chipNew' : '#chipAll').setAttribute('aria-current', 'page');
-  H.$(isNew ? '#chipNew' : '#chipAll').setAttribute('aria-pressed', 'true');
   H.$('#shopCount').textContent = list.length + (list.length === 1 ? ' product' : ' products');
   H.$('#productGrid').innerHTML = list.map(H.productCard).join('') +
     '<div class="soon" data-reveal data-delay="0.15"><div><p class="eyebrow">Next drop</p><p class="display h-sm" style="margin-top:14px">More stories<br>coming soon</p>' +

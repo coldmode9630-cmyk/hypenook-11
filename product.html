@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOIR Graphic Oversized Hoodie — Rs. 2,750 | HypeNook</title>
 <meta name="description" content="NOIR Graphic Oversized Hoodie by HypeNook — black oversized hoodie with chrome NOIR chest print and angel-and-moon back artwork. Rs. 2,750, sizes S–XL, delivery all over Pakistan.">
-<meta name="theme-color" content="#103430">
+<meta name="theme-color" content="#0b0b0b">
 <meta property="og:site_name" content="HypeNook">
 <meta property="og:title" content="NOIR Graphic Oversized Hoodie — Rs. 2,750 | HypeNook">
 <meta property="og:description" content="NOIR Graphic Oversized Hoodie by HypeNook — black oversized hoodie with chrome NOIR chest print and angel-and-moon back artwork. Rs. 2,750, sizes S–XL, delivery all over Pakistan.">
@@ -15,10 +15,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/archivo-noir.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/noir-front-2.webp" type="image/webp" imagesrcset="assets/img/noir-front-2-sm.webp 800w, assets/img/noir-front-2.webp 1200w" imagesizes="(max-width: 960px) 100vw, 50vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>(function(d){var h=d.documentElement;if(!d.fonts||!d.fonts.load)return;h.classList.add("fl");Promise.race([d.fonts.load("800 100px Archivo"),new Promise(function(r){setTimeout(r,1500)})]).then(function(){h.classList.remove("fl")},function(){h.classList.remove("fl")})})(document)</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "NOIR Graphic Oversized Hoodie", "brand": {"@type": "Brand", "name": "HypeNook"}, "image": ["assets/img/product1.jpg", "assets/img/product2.jpg", "assets/img/product3.jpg"], "description": "Oversized black hoodie with NOIR chest wordmark and a monochrome angel-and-moon back graphic.", "color": "Black", "offers": {"@type": "Offer", "priceCurrency": "PKR", "price": "2750", "availability": "https://schema.org/InStock", "areaServed": "PK"}}</script>
 </head>
 <body data-page="product">
@@ -31,7 +32,7 @@
     <div class="editorial" id="lookbook"></div>
   </section>
 </main>
-<div class="buybar" id="buybar" aria-hidden="true"><div class="buybar__info"><strong id="buybarPrice"></strong><span id="buybarSize">Select a size</span></div><button class="btn" type="button" id="buybarAdd"><span class="btn__label">Add to bag</span></button></div>
+<div class="buybar" id="buybar" aria-hidden="true" inert><div class="buybar__info"><strong id="buybarPrice"></strong><span id="buybarSize">Select a size</span></div><button class="btn" type="button" id="buybarAdd"><span class="btn__label">Add to bag</span></button></div>
 <div class="modal" id="sizeModal" role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle" aria-hidden="true">
   <div class="modal__scrim" data-close></div>
   <div class="modal__panel" tabindex="-1">

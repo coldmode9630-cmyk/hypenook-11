@@ -15,6 +15,7 @@
 var http = require('http');
 var fs = require('fs');
 var path = require('path');
+var zlib = require('zlib');
 
 // tiny .env loader (KEY=VALUE lines)
 try {
@@ -37,7 +38,7 @@ var ROUTES = {
 var TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml'
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml'
 };
 var BLOCK = /^\/(api|lib|scripts|tests|node_modules|\.env|package\.json|vercel\.json|\.vercelignore|README)/i;
 
@@ -66,7 +67,12 @@ http.createServer(function (req, res) {
     if (err || !st.isFile()) return notFound(res);
     var ext = path.extname(file).toLowerCase();
     res.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
-    res.setHeader('Cache-Control', /\.(webp|jpg|png|svg)$/.test(ext) ? 'public, max-age=2592000' : 'no-cache');
+    res.setHeader('Cache-Control', /\.(webp|jpg|png|svg|woff2)$/.test(ext) ? 'public, max-age=2592000' : 'no-cache');
+    // gzip text files like Vercel does, so local Lighthouse runs are comparable
+    if (/\.(html|css|js|json|svg|xml|txt|webmanifest)$/.test(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      res.setHeader('Content-Encoding', 'gzip'); res.setHeader('Vary', 'Accept-Encoding');
+      return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
+    }
     fs.createReadStream(file).pipe(res);
   });
 }).listen(process.env.PORT || 3000, function () {

@@ -22,6 +22,7 @@
     instagram: 'https://www.instagram.com/hypenook.shop/',
     instagramHandle: '@hypenook.shop',
     facebook: 'https://www.facebook.com/profile.php?id=61583966642599',
+    tiktok: '', // add your TikTok profile URL here to show it in the menu and footer
     email: 'hypenook6@gmail.com'
   };
 
@@ -64,7 +65,12 @@
       // Put your real measurements here (inches) to show them in the size guide.
       // Leave empty and the guide asks customers to message you for exact sizing.
       sizeChart: null, // e.g. { S: { chest: 0, length: 0, sleeve: 0 }, ... }
+      // images[0] is the main / thumbnail image; `hover` is shown when a product card is hovered.
+      hover: 'noir-back-female',
       images: [
+        { key: 'noir-front-2', alt: 'Female model in the black NOIR hoodie, front view with the small chrome NOIR chest wordmark' },
+        { key: 'noir-back-female', alt: 'Back view of the NOIR hoodie: winged statue under a full moon, framed by the NOIR star wordmark and gothic script' },
+        { key: 'noir-back-male', alt: 'Male model wearing the NOIR hoodie, back view showing the full angel-and-moon artwork' },
         { key: 'product1', alt: 'Two models in the NOIR hoodie: front chest wordmark and the angel-and-moon back graphic' },
         { key: 'product2', alt: 'Female model leaning on a desk in the NOIR hoodie, front view with chest wordmark' },
         { key: 'product3', alt: 'Female model on a vintage phone wearing the NOIR hoodie, front view' }

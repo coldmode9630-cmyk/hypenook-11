@@ -29,6 +29,7 @@
     ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+    tt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v5.9c0 7.5-8.2 9.8-11.5 4.5-2.1-3.4-.8-9.4 6-9.6v3.3c-.5.1-1 .2-1.5.4-1.5.5-2.4 1.5-2.1 3.2.5 3.3 6.5 4.2 6-2.2V3h3.1z"/></svg>',
     lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
   };
   // HypeNook wordmark (vectorised from the brand text logo)
@@ -98,54 +99,62 @@
   }
 
   function buildChrome() {
+    var social = [
+      { url: B.instagram, label: 'Instagram', icon: ICON.ig },
+      { url: B.tiktok, label: 'TikTok', icon: ICON.tt },
+      { url: B.facebook, label: 'Facebook', icon: ICON.fb },
+      { url: B.whatsappUrl, label: 'WhatsApp', icon: ICON.wa }
+    ].filter(function (s) { return !!s.url; });
     body.insertAdjacentHTML('afterbegin',
       '<a class="skip-link" href="#main">Skip to content</a>' +
       '<div class="grain" aria-hidden="true"></div>' +
       '<div class="announce" role="region" aria-label="Announcement"><div class="marquee" aria-hidden="true">' +
-        repeat('<span>Delivery all over Pakistan 🇵🇰</span><span>Get Rs. 150 off on online payments</span><span>Wear your story</span>', 4) +
-      '</div><span class="sr-only">Delivery all over Pakistan. Get Rs. 150 off on online payments.</span></div>' +
+        repeat('<span>Delivery all over Pakistan</span><span>Rs. 150 off online payments</span><span>Drop 01 — NOIR</span>', 6) +
+      '</div><span class="sr-only">Delivery all over Pakistan. Rs. 150 off online payments. Drop 01 — NOIR.</span></div>' +
       '<header class="header" id="header">' +
-        '<a class="logo" href="index.html" aria-label="HypeNook — home">' + LOGO_MARK + wordmark('logo__word') + '</a>' +
-        '<nav class="nav" aria-label="Primary">' + NAV.map(function (n) {
-          return '<a class="link-u" href="' + n.href + '"' + (current(n) ? ' aria-current="page"' : '') + '>' + n.label + '</a>';
-        }).join('') + '</nav>' +
-        '<div class="header__actions">' +
-          '<button class="icon-btn" id="bagBtn" type="button" aria-label="Open shopping bag" aria-controls="drawer" aria-expanded="false">' + ICON.bag + '<span class="bag-count" id="bagCount">0</span></button>' +
+        '<div class="header__left">' +
           '<button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span class="burger"><span></span><span></span></span></button>' +
+          '<nav class="nav" aria-label="Primary">' + NAV.filter(function (n) { return n.key !== 'home'; }).map(function (n) {
+            return '<a class="link-u" href="' + n.href + '"' + (current(n) ? ' aria-current="page"' : '') + '>' + n.label + '</a>';
+          }).join('') + '</nav>' +
+        '</div>' +
+        '<a class="logo" href="index.html" aria-label="HypeNook — home">' + LOGO_MARK + wordmark('logo__word') + '</a>' +
+        '<div class="header__right">' +
+          '<button class="bag-btn" id="bagBtn" type="button" aria-label="Open shopping bag" aria-controls="drawer" aria-expanded="false">' + ICON.bag + '<span class="bag-label">Bag</span><span class="bag-count" id="bagCount">0</span></button>' +
         '</div>' +
       '</header>' +
-      '<div class="mobile-menu" id="mobileMenu" aria-hidden="true">' +
-        '<nav aria-label="Mobile">' + NAV.map(function (n) { return '<a href="' + n.href + '"><span>' + n.label + '</span></a>'; }).join('') + '</nav>' +
-        '<div class="mobile-menu__foot"><span>' + B.tagline + '</span><span><a href="' + B.instagram + '" target="_blank" rel="noopener">Instagram</a> · <a href="' + B.facebook + '" target="_blank" rel="noopener">Facebook</a> · <a href="' + B.whatsappUrl + '" target="_blank" rel="noopener">WhatsApp</a></span></div>' +
+      '<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>' +
+        '<nav aria-label="Mobile">' + NAV.map(function (n, i) { return '<a href="' + n.href + '"' + (current(n) ? ' aria-current="page"' : '') + '><small>0' + (i + 1) + '</small><span>' + n.label + '</span></a>'; }).join('') + '</nav>' +
+        '<div class="mobile-menu__foot"><span>' + B.tagline + '</span><span>' + social.map(function (s) { return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.label + '</a>'; }).join(' · ') + '</span></div>' +
       '</div>'
     );
 
+    var joinText = 'Hi HypeNook! Please add me to the list — I want to hear about new drops first.';
     body.insertAdjacentHTML('beforeend',
       '<footer class="footer">' +
         '<div class="footer__top">' +
-          '<div><a class="logo" href="index.html">' + LOGO_MARK + wordmark('logo__word') + '</a>' +
-            '<p class="footer__tag">Wear your story.</p>' +
-            '<p class="footer__desc">' + B.description + '. Delivery all over Pakistan 🇵🇰</p>' +
-            '<div class="socials">' +
-              '<a href="' + B.instagram + '" target="_blank" rel="noopener" aria-label="HypeNook on Instagram">' + ICON.ig + '</a>' +
-              '<a href="' + B.facebook + '" target="_blank" rel="noopener" aria-label="HypeNook on Facebook">' + ICON.fb + '</a>' +
-              '<a href="' + B.whatsappUrl + '" target="_blank" rel="noopener" aria-label="Chat with HypeNook on WhatsApp">' + ICON.wa + '</a>' +
-            '</div></div>' +
-          '<div><h4>Shop</h4><ul><li><a class="link-u" href="shop.html">All products</a></li><li><a class="link-u" href="shop.html?filter=new">New arrivals</a></li><li><a class="link-u" href="product.html?id=noir-graphic-oversized-hoodie">NOIR Hoodie</a></li><li><a class="link-u" href="checkout.html">Checkout</a></li></ul></div>' +
-          '<div><h4>Help</h4><ul><li><a class="link-u" href="contact.html">Contact</a></li><li><a class="link-u" href="returns.html">Return &amp; Exchange</a></li><li><a class="link-u" href="privacy.html">Privacy Policy</a></li><li><a class="link-u" href="terms.html">Terms &amp; Conditions</a></li></ul></div>' +
-          '<div><h4>Contact</h4><ul>' +
+          '<div class="footer__join"><h2>Join<br>the list</h2>' +
+            '<p>Hear about new drops and restocks — straight to your WhatsApp.</p>' +
+            '<a class="btn btn--ghost" href="' + S.whatsappLink(joinText) + '" target="_blank" rel="noopener"><span class="btn__label">Join the list on WhatsApp</span>' + ICON.arrow + '</a>' +
+            '<div class="socials">' + social.map(function (s) {
+              return '<a href="' + s.url + '" target="_blank" rel="noopener" aria-label="HypeNook on ' + s.label + '">' + s.icon + '</a>';
+            }).join('') + '</div></div>' +
+          '<div><h3 class="footer__h">Shop</h3><ul><li><a class="link-u" href="shop.html">All products</a></li><li><a class="link-u" href="shop.html?filter=new">New arrivals</a></li><li><a class="link-u" href="product.html?id=noir-graphic-oversized-hoodie">NOIR Hoodie</a></li><li><a class="link-u" href="checkout.html">Checkout</a></li></ul></div>' +
+          '<div><h3 class="footer__h">Help</h3><ul><li><a class="link-u" href="contact.html">Contact</a></li><li><a class="link-u" href="returns.html">Return &amp; Exchange</a></li><li><a class="link-u" href="privacy.html">Privacy Policy</a></li><li><a class="link-u" href="terms.html">Terms &amp; Conditions</a></li></ul></div>' +
+          '<div><h3 class="footer__h">Contact</h3><ul>' +
             '<li><a class="link-u" href="tel:' + B.phoneRaw + '">' + B.phoneDisplay + '</a></li>' +
             '<li><a class="link-u" href="' + B.whatsappUrl + '" target="_blank" rel="noopener">WhatsApp us</a></li>' +
             '<li><a class="link-u" href="mailto:' + B.email + '">' + B.email + '</a></li>' +
             '<li style="color:var(--muted)">Delivery all over Pakistan — ' + S.formatPKR(S.PRICING.deliveryFee) + ' flat</li>' +
           '</ul></div>' +
         '</div>' +
-        '<div class="footer__big" aria-hidden="true">' + wordmark('footer__wm', true) + '</div>' +
-        '<div class="footer__bottom"><span>© ' + new Date().getFullYear() + ' HypeNook. All rights reserved.</span><span>Wear your story.</span></div>' +
+        '<div class="footer__big" aria-hidden="true"><svg viewBox="0 0 816 145"><text x="0" y="144" font-size="200">HYPENOOK</text></svg></div>' +
+        '<div class="footer__bottom"><span>© ' + new Date().getFullYear() + ' HypeNook. All rights reserved.</span><span>Wear your story</span></div>' +
       '</footer>' +
+      '<div class="cursor is-hidden" aria-hidden="true"><div class="cursor__dot"></div></div>' +
       '<a class="wa-float" href="' + S.whatsappLink('Hi HypeNook! I have a question about an order.') + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + ICON.wa + '<span class="wa-float__tip">Order on WhatsApp</span></a>' +
       '<div class="drawer-scrim" id="drawerScrim"></div>' +
-      '<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">' +
+      '<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert tabindex="-1">' +
         '<div class="drawer__head"><h2 id="drawerTitle">Your bag <span id="drawerCount"></span></h2><button class="icon-btn" id="drawerClose" type="button" aria-label="Close bag">' + ICON.close + '</button></div>' +
         '<div class="drawer__body" id="drawerBody"></div>' +
         '<div class="drawer__foot" id="drawerFoot"></div>' +
@@ -158,7 +167,8 @@
 
   /* ---------------- header behaviour ---------------- */
   function initHeader() {
-    var header = $('#header'), lastY = window.scrollY, ticking = false;
+    var header = $('#header'), lastY = 0, ticking = false; // scrollY is read on the first frame, not during load
+    if (page !== 'home') header.classList.add('is-solid'); // transparent only over the home hero
     function onScroll() {
       var y = window.scrollY;
       header.classList.toggle('is-scrolled', y > 40);
@@ -168,7 +178,7 @@
       lastY = y; ticking = false;
     }
     window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
-    onScroll();
+    requestAnimationFrame(onScroll); // first check after first paint (avoids a forced layout while loading)
 
     var menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
     function setMenu(open) {
@@ -176,7 +186,7 @@
       body.classList.toggle('is-locked', open);
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      menu.setAttribute('aria-hidden', String(!open));
+      menu.setAttribute('aria-hidden', String(!open)); menu.inert = !open;
       header.classList.remove('is-hidden');
     }
     menuBtn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
@@ -190,14 +200,14 @@
     lastFocus = doc.activeElement;
     renderDrawer();
     body.classList.add('cart-open', 'is-locked');
-    $('#drawer').setAttribute('aria-hidden', 'false');
+    $('#drawer').setAttribute('aria-hidden', 'false'); $('#drawer').inert = false;
     $('#bagBtn').setAttribute('aria-expanded', 'true');
     setTimeout(function () { $('#drawerClose').focus(); }, 50);
   }
   function closeCart() {
     body.classList.remove('cart-open');
     if (!body.classList.contains('menu-open')) body.classList.remove('is-locked');
-    $('#drawer').setAttribute('aria-hidden', 'true');
+    $('#drawer').setAttribute('aria-hidden', 'true'); $('#drawer').inert = true;
     $('#bagBtn').setAttribute('aria-expanded', 'false');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -292,7 +302,7 @@
   }
   function updateCount() {
     var n = Cart.count(), c = $('#bagCount');
-    c.textContent = n > 99 ? '99+' : n;
+    c.textContent = n > 99 ? '99+' : String(n);
     c.classList.toggle('has-items', n > 0);
     $('#bagBtn').setAttribute('aria-label', 'Open shopping bag, ' + n + (n === 1 ? ' item' : ' items'));
   }
@@ -330,32 +340,10 @@
 
   /* ---------------- loader & page transitions ---------------- */
   function initLoader() {
-    var firstVisit = true;
-    try { firstVisit = !sessionStorage.getItem('hn_seen'); sessionStorage.setItem('hn_seen', '1'); } catch (e) {}
     var curtain = $('#curtain');
-    var finish = function () { body.classList.add('is-loaded'); doc.dispatchEvent(new Event('hn:ready')); };
-
-    if (firstVisit && !reduceMotion && page === 'home') {
-      var loader = el('div', { class: 'loader', 'aria-hidden': 'true' },
-        '<div class="loader__inner">' + LOGO_MARK.replace('logo__mark', 'loader__mark') + '' + wordmark('loader__word') + '<span class="loader__sub">Wear your story</span><div class="loader__bar"></div></div>');
-      body.appendChild(loader); body.classList.add('is-locked');
-      var minTime = new Promise(function (r) { setTimeout(r, 1500); });
-      var heroImg = $('.hero__media img');
-      var imgReady = heroImg && !heroImg.complete ? new Promise(function (r) { heroImg.addEventListener('load', r); heroImg.addEventListener('error', r); setTimeout(r, 4000); }) : Promise.resolve();
-      Promise.all([minTime, imgReady]).then(function () {
-        loader.classList.add('is-done'); body.classList.remove('is-locked');
-        setTimeout(finish, 350);
-        setTimeout(function () { loader.remove(); }, 1300);
-      });
-    } else if (!reduceMotion) {
-      // arriving from an internal link: curtain lifts away
-      curtain.classList.add('is-in'); curtain.style.transition = 'none';
-      requestAnimationFrame(function () {
-        curtain.style.transition = ''; curtain.classList.remove('is-in'); curtain.classList.add('is-out');
-        setTimeout(function () { curtain.classList.remove('is-out'); }, 900);
-        setTimeout(finish, 150);
-      });
-    } else finish();
+    body.classList.add('is-loaded');
+    // fire after page scripts have rendered (they run right after this file)
+    setTimeout(function () { doc.dispatchEvent(new Event('hn:ready')); }, 0);
 
     // intercept internal navigation
     doc.addEventListener('click', function (e) {
@@ -369,10 +357,10 @@
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
       e.preventDefault();
-      curtain.classList.remove('is-out'); curtain.classList.add('is-in');
-      setTimeout(function () { location.href = url.href; }, 650);
+      curtain.classList.add('is-in');
+      setTimeout(function () { location.href = url.href; }, 380);
     });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { curtain.classList.remove('is-in', 'is-out'); body.classList.remove('is-locked', 'cart-open', 'menu-open'); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { curtain.classList.remove('is-in'); body.classList.remove('is-locked', 'cart-open', 'menu-open'); } });
   }
 
   /* ---------------- scroll reveals & parallax ---------------- */
@@ -386,9 +374,25 @@
       n.setAttribute('data-split-done', '1');
     });
   }
+  // Staggered letter reveal: <h1 data-chars>Wear your story</h1>
+  function splitChars() {
+    $$('[data-chars]').forEach(function (n) {
+      if (n.getAttribute('data-chars-done')) return;
+      var text = n.textContent.trim(), base = parseFloat(n.getAttribute('data-delay')) || 0, i = 0;
+      n.setAttribute('aria-label', text);
+      n.innerHTML = text.split(/\s+/).map(function (w) {
+        return '<span class="word" aria-hidden="true">' + w.split('').map(function (c) {
+          return '<span class="ch"><span style="transition-delay:' + (base + 0.035 * i++).toFixed(3) + 's">' + esc(c) + '</span></span>';
+        }).join('') + '</span>';
+      }).join(' ');
+      n.classList.add('chars');
+      n.setAttribute('data-chars-done', '1');
+    });
+  }
   function initReveal() {
     splitLines();
-    var targets = $$('[data-reveal], [data-split], .mask');
+    splitChars();
+    var targets = $$('[data-reveal], [data-split], [data-chars], .mask');
     if (reduceMotion || !('IntersectionObserver' in window)) { targets.forEach(function (t) { t.classList.add('is-revealed'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -401,8 +405,13 @@
     var start = function () { targets.forEach(function (t) { if (!t.hasAttribute('data-hero')) io.observe(t); }); };
     // hero items wait for the loader
     var heroItems = $$('[data-hero]');
-    doc.addEventListener('hn:ready', function () { heroItems.forEach(function (t) { t.classList.add('is-revealed'); }); });
-    if (body.classList.contains('is-loaded')) heroItems.forEach(function (t) { t.classList.add('is-revealed'); });
+    // two frames so the browser paints the hidden state first and the transition runs
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      heroItems.forEach(function (t) {
+        if (t.hasAttribute('data-reveal')) t.style.transitionDelay = (parseFloat(t.getAttribute('data-delay')) || 0) + 's';
+        t.classList.add('is-revealed');
+      });
+    }); });
     start();
   }
   function initParallax() {
@@ -427,6 +436,72 @@
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', function () { vh = window.innerHeight; kick(); });
     kick();
+  }
+
+  /* ---------------- desktop-only motion: cursor, magnetic buttons, smooth wheel ---------------- */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function initCursor() {
+    if (!finePointer || reduceMotion) return;
+    var c = $('.cursor'); if (!c) return;
+    var x = -100, y = -100, cx = -100, cy = -100, raf = null;
+    doc.documentElement.classList.add('has-cursor');
+    function loop() {
+      cx += (x - cx) * 0.28; cy += (y - cy) * 0.28;
+      c.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.2 ? requestAnimationFrame(loop) : null;
+    }
+    doc.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      var t = e.target && e.target.closest ? e.target : null;
+      c.classList.toggle('is-link', !!(t && t.closest('a, button, [role="radio"], label.pay, summary, .stage')));
+      c.classList.toggle('is-hidden', !!(t && t.closest('input, textarea, select, iframe')));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    doc.addEventListener('mouseleave', function () { c.classList.add('is-hidden'); });
+    doc.addEventListener('mouseenter', function () { c.classList.remove('is-hidden'); });
+  }
+  function initMagnetic() {
+    if (!finePointer || reduceMotion) return;
+    doc.addEventListener('mousemove', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.btn, [data-magnetic]');
+      if (!b || b.closest('.drawer, .modal, .buybar')) return;
+      var r = b.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      b.style.transform = 'translate3d(' + (dx * 10).toFixed(1) + 'px,' + (dy * 8).toFixed(1) + 'px,0)';
+      if (!b._magnet) { b._magnet = true; b.addEventListener('mouseleave', function () { b.style.transform = ''; }); }
+    }, { passive: true });
+  }
+  // Eased mouse-wheel scrolling on desktop. Touch, keyboard, scrollbar and
+  // pinch-zoom keep native behaviour; scrollable panels scroll themselves.
+  function initSmoothScroll() {
+    if (!finePointer || reduceMotion) return;
+    var target = 0, current = 0, running = false; // synced from scrollY on first wheel / scroll
+    doc.documentElement.classList.add('has-smooth');
+    function max() { return doc.documentElement.scrollHeight - window.innerHeight; }
+    function step() {
+      if (!running) return;
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) < 0.5) { current = target; running = false; }
+      window.scrollTo(0, current);
+      if (running) requestAnimationFrame(step);
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented || body.classList.contains('is-locked')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      for (var n = e.target; n && n !== body && n.nodeType === 1; n = n.parentElement) {
+        var st = getComputedStyle(n);
+        if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight) return;
+      }
+      e.preventDefault();
+      if (!running) { current = window.scrollY; target = current; }
+      var d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      target = Math.max(0, Math.min(max(), target + d));
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: false });
+    window.addEventListener('scroll', function () { if (!running) { current = target = window.scrollY; } }, { passive: true });
+    ['keydown', 'mousedown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function () { running = false; current = target = window.scrollY; }, { passive: true });
+    });
   }
 
   /* ---------------- modal ---------------- */
@@ -473,25 +548,30 @@
     }
   });
 
+  /* ---------------- trust row (only claims that are true for the store) ---------------- */
+  function trustRow() {
+    return '<ul class="trust" aria-label="Store promises"><li>Cash on Delivery</li><li><a class="link-u" href="returns.html">7-day exchange</a></li><li>Delivery 3–5 days</li></ul>';
+  }
+
   /* ---------------- product card (shared by home + shop) ---------------- */
   function productCard(p, i) {
     return '<article class="card" data-reveal data-delay="' + (0.08 * (i || 0)) + '">' +
-      '<a class="card__media" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + ' — ' + S.formatPKR(p.price) + '">' +
+      '<a class="card__media" href="product.html?id=' + p.id + '" tabindex="-1" aria-hidden="true">' +
         (p.isNew ? '<span class="card__badge">New drop</span>' : '') +
         '<img src="' + img(p.images[0].key, true) + '" alt="' + esc(p.images[0].alt) + '" width="800" height="993" loading="lazy" decoding="async">' +
-        '<img class="alt" src="' + img(p.images[2].key, true) + '" alt="" width="800" height="993" loading="lazy" decoding="async" aria-hidden="true">' +
+        '<img class="alt" src="' + img(p.hover || p.images[1].key, true) + '" alt="" width="800" height="993" loading="lazy" decoding="async" aria-hidden="true">' +
       '</a>' +
       '<div class="card__quick" role="group" aria-label="Quick add ' + esc(p.shortName) + '">' +
         p.sizes.map(function (s) { return '<button type="button" data-quick="' + p.id + '" data-size="' + s + '" aria-label="Add size ' + s + ' to bag">' + s + '</button>'; }).join('') +
       '</div>' +
-      '<div class="card__info"><div><h3 class="card__name"><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3><div class="card__sub">' + esc(p.colour) + ' · Sizes ' + p.sizes.join(' / ') + '</div></div>' +
+      '<div class="card__info"><div><h2 class="card__name"><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h2><div class="card__sub">' + esc(p.colour) + ' · Sizes ' + p.sizes.join(' / ') + '</div></div>' +
       '<div class="card__price">' + S.formatPKR(p.price) + '</div></div>' +
     '</article>';
   }
   doc.addEventListener('click', function (e) {
     var b = e.target.closest('[data-quick]'); if (!b) return;
-    var card = b.closest('.card');
-    addToCart(b.getAttribute('data-quick'), b.getAttribute('data-size'), 1, card && $('.card__media img', card));
+    var card = b.closest('.card, .look');
+    addToCart(b.getAttribute('data-quick'), b.getAttribute('data-size'), 1, card && $('.card__media img, .look__media img', card));
   });
 
   /* ---------------- boot ---------------- */
@@ -503,10 +583,10 @@
   window.HN = {
     $: $, $$: $$, el: el, esc: esc, img: img, ICON: ICON,
     Cart: Cart, addToCart: addToCart, openCart: openCart, toast: toast,
-    totalsHTML: totalsHTML, productCard: productCard, openModal: openModal, bankBox: bankBox,
+    totalsHTML: totalsHTML, productCard: productCard, openModal: openModal, bankBox: bankBox, trustRow: trustRow,
     initReveal: initReveal, reduceMotion: reduceMotion
   };
 
   // page scripts run after this file; reveal/parallax start once they've rendered
-  doc.addEventListener('DOMContentLoaded', function () { initReveal(); initParallax(); });
+  doc.addEventListener('DOMContentLoaded', function () { initReveal(); initParallax(); initCursor(); initMagnetic(); initSmoothScroll(); });
 })();

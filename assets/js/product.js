@@ -22,7 +22,7 @@
         return '<button type="button" role="tab" aria-label="Image ' + (i + 1) + ': ' + H.esc(im.alt) + '" aria-current="' + (i === 0) + '" data-i="' + i + '"><img src="' + H.img(im.key, true) + '" alt="" width="84" height="92" loading="lazy"></button>';
       }).join('') + '</div>' +
       '<div class="stage" id="stage" tabindex="0" aria-label="Product image. Click or press Enter to zoom; use arrow keys to change image." role="img">' +
-        '<img class="stage__img is-current" src="' + H.img(p.images[0].key) + '" alt="' + H.esc(p.images[0].alt) + '" width="1200" height="1490" fetchpriority="high">' +
+        '<img class="stage__img is-current" src="' + H.img(p.images[0].key) + '" srcset="' + H.img(p.images[0].key, true) + ' 800w, ' + H.img(p.images[0].key) + ' 1200w" sizes="(max-width: 960px) 100vw, 50vw" alt="' + H.esc(p.images[0].alt) + '" width="1200" height="1313" fetchpriority="high">' +
         '<span class="stage__index" id="stageIndex">01 / 0' + p.images.length + '</span>' +
         '<span class="stage__hint">Click to zoom</span>' +
         '<div class="stage__nav"><button type="button" id="prevImg" aria-label="Previous image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nextImg" aria-label="Next image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
@@ -34,7 +34,7 @@
       '<h1 class="display" data-split data-hero>' + H.esc(p.name).replace('Graphic ', 'Graphic<br>') + '</h1>' +
       '<div class="buybox__price"><span>' + S.formatPKR(p.price) + '</span><small>Rs. 150 off when you pay online</small></div>' +
       '<div id="ratingBadge" class="rv-badge-wrap"></div>' +
-      '<p class="buybox__tag">“' + H.esc(p.tagline) + '”</p>' +
+      '<p class="buybox__tag">' + H.esc(p.tagline) + '</p>' +
       '<div class="opt"><div class="opt__label"><span>Size <span id="sizeChosen" style="color:var(--muted)"></span></span><button type="button" id="sizeGuideBtn">Size guide</button></div>' +
         '<div class="sizes" id="sizes" role="radiogroup" aria-label="Select size" aria-describedby="sizeErr">' + p.sizes.map(function (s, i) {
           return '<button type="button" class="size" role="radio" aria-checked="false" tabindex="' + (i === 0 ? 0 : -1) + '" data-size="' + s + '">' + s + '</button>';
@@ -42,9 +42,10 @@
       '<div class="opt" style="margin-top:18px"><div class="opt__label"><span>Quantity</span></div>' +
         '<div class="qty qty--lg" role="group" aria-label="Quantity"><button type="button" id="qtyDec" aria-label="Decrease quantity">−</button><output id="qtyVal" aria-live="polite">1</output><button type="button" id="qtyInc" aria-label="Increase quantity">+</button></div></div>' +
       '<div class="buy-stack" style="margin-top:26px">' +
-        '<button class="btn btn--block" type="button" id="addBtn"><span class="btn__label">Add to bag — <span id="addPrice">' + S.formatPKR(p.price) + '</span></span></button>' +
-        '<button class="btn btn--green btn--block" type="button" id="buyBtn"><span class="btn__label">Buy now</span></button>' +
+        '<button class="btn btn--block btn--xl" type="button" id="addBtn"><span class="btn__label">Add to bag — <span id="addPrice">' + S.formatPKR(p.price) + '</span></span></button>' +
+        '<button class="btn btn--ghost btn--block" type="button" id="buyBtn"><span class="btn__label">Buy now</span></button>' +
       '</div>' +
+      H.trustRow() +
       '<a class="wa-link" id="waLink" href="#" target="_blank" rel="noopener">' + H.ICON.wa + '<span>Order or ask on WhatsApp</span></a>' +
       '<div class="acc">' +
         '<details open><summary>Description</summary><div class="acc__body"><p style="margin-top:0">' + H.esc(p.description) + '</p><ul>' + p.details.map(function (d) { return '<li>' + H.esc(d) + '</li>'; }).join('') + '</ul></div></details>' +
@@ -187,7 +188,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) {
       var on = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
-      bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', String(!on));
+      bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', String(!on)); bar.inert = !on;
     }).observe(H.$('#addBtn'));
   }
 
@@ -196,8 +197,8 @@
   else H.$('#reviews').remove();
 
   /* ---- lookbook ---- */
-  var lk = [p.images[0], p.images[1], p.images[2]];
+  var lk = p.images.length >= 6 ? p.images.slice(3, 6) : p.images.slice(0, 3);
   H.$('#lookbook').innerHTML = lk.map(function (im, i) {
-    return '<div class="tile ' + ['tile--a', 'tile--b', 'tile--c'][i] + ' mask"><img src="' + H.img(im.key) + '" alt="' + H.esc(im.alt) + '" loading="lazy" decoding="async" width="1200" height="1490"' + (i === 0 ? ' style="object-position:50% 35%"' : '') + '></div>';
+    return '<div class="tile ' + ['tile--a', 'tile--b', 'tile--c'][i] + ' mask"><img src="' + H.img(im.key) + '" alt="' + H.esc(im.alt) + '" loading="lazy" decoding="async" width="1200" height="1490"' + '' + '></div>';
   }).join('');
 })();

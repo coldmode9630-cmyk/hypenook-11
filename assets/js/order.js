@@ -51,12 +51,12 @@
     '</div>' +
     (isBank ? '<div style="margin-top:36px;max-width:620px"><p class="eyebrow">Pay by bank transfer</p>' + H.bankBox(t.total) + '<p style="font-size:13px;color:var(--muted);margin-top:10px">Use your order number <strong style="color:var(--off)">' + H.esc(order.orderNumber) + '</strong> as the payment reference if your app allows it.</p></div>' : '') +
     '<div class="confirm__grid">' +
-      '<div class="confirm__card"><h3>Order number</h3><p class="display h-sm">' + H.esc(order.orderNumber) + '</p><p style="color:var(--muted);font-size:13px;margin-top:8px">' + new Date(order.createdAt).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' }) + '</p></div>' +
-      '<div class="confirm__card"><h3>Payment method</h3><p>' + (order.paymentMethod === 'online' ? (isBank ? 'Online payment — bank transfer' : 'Online payment') : 'Cash on Delivery') + '</p></div>' +
-      '<div class="confirm__card"><h3>Customer</h3><p>' + H.esc(c.name) + '</p><p>' + H.esc(c.phone) + '</p>' + (c.email ? '<p>' + H.esc(c.email) + '</p>' : '') + '</div>' +
-      '<div class="confirm__card"><h3>Delivery address</h3><p>' + H.esc(c.address) + '</p><p>' + H.esc(c.city) + ', ' + H.esc(c.province) + (c.postalCode ? ' ' + H.esc(c.postalCode) : '') + '</p></div>' +
+      '<div class="confirm__card"><h2 class="h3">Order number</h2><p class="display h-sm">' + H.esc(order.orderNumber) + '</p><p style="color:var(--muted);font-size:13px;margin-top:8px">' + new Date(order.createdAt).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' }) + '</p></div>' +
+      '<div class="confirm__card"><h2 class="h3">Payment method</h2><p>' + (order.paymentMethod === 'online' ? (isBank ? 'Online payment — bank transfer' : 'Online payment') : 'Cash on Delivery') + '</p></div>' +
+      '<div class="confirm__card"><h2 class="h3">Customer</h2><p>' + H.esc(c.name) + '</p><p>' + H.esc(c.phone) + '</p>' + (c.email ? '<p>' + H.esc(c.email) + '</p>' : '') + '</div>' +
+      '<div class="confirm__card"><h2 class="h3">Delivery address</h2><p>' + H.esc(c.address) + '</p><p>' + H.esc(c.city) + ', ' + H.esc(c.province) + (c.postalCode ? ' ' + H.esc(c.postalCode) : '') + '</p></div>' +
     '</div>' +
-    '<div class="confirm__card" style="margin-top:20px"><h3>Ordered products</h3>' +
+    '<div class="confirm__card" style="margin-top:20px"><h2 class="h3">Ordered products</h2>' +
       t.items.map(function (l) {
         var p = S.getProduct(l.id);
         return '<div class="sum-line"><img src="' + H.img(p.images[0].key, true) + '" alt="" width="64" height="70"><div><div class="sum-line__name">' + H.esc(p.name) + '</div><div class="sum-line__meta">Size ' + l.size + ' · Qty ' + l.qty + ' · ' + S.formatPKR(l.unitPrice) + ' each</div></div><div>' + S.formatPKR(l.lineTotal) + '</div></div>';
