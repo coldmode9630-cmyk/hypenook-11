@@ -1,15 +1,32 @@
-/* HypeNook — home page: quick add, featured product, pinned lookbook */
+/* HypeNook — home page: product card, featured product, logo marks */
 (function () {
   'use strict';
   var S = window.HN_STORE, H = window.HN;
   if (window.HN_REVIEWS) HN_REVIEWS.renderHome(H.$('#homeReviews'));
   var p = S.getProduct('noir-graphic-oversized-hoodie');
 
-  /* ---- quick add sizes on the collection looks (sizes come from the catalog) ---- */
-  H.$$('[data-quickadd]').forEach(function (q) {
-    q.insertAdjacentHTML('beforeend', p.sizes.map(function (s) {
-      return '<button type="button" data-quick="' + p.id + '" data-size="' + s + '" aria-label="Add size ' + s + ' to bag">' + s + '</button>';
-    }).join(''));
+  /* ---- collection: the shared product card (front photo, back view on hover, quick add) ---- */
+  var cardSlot = H.$('#homeCard');
+  cardSlot.outerHTML = H.productCard(p, 1);
+
+  /* ---- brand logo mark (inherits the text colour: green on light, off-white on green) ---- */
+  H.$$('[data-logo-mark]').forEach(function (n) { n.innerHTML = H.LOGO_MARK; });
+
+  /* ---- featured product: one main photo + thumbnails ---- */
+  var main = H.$('#featMain'), thumbs = H.$$('.feat__thumbs button');
+  thumbs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      thumbs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var k = b.getAttribute('data-key');
+      main.style.opacity = '0';
+      setTimeout(function () {
+        main.srcset = H.img(k, true) + ' 800w, ' + H.img(k) + ' 1200w';
+        main.src = H.img(k);
+        main.alt = b.getAttribute('data-alt');
+        main.style.opacity = '';
+      }, H.reduceMotion ? 0 : 180);
+    });
   });
 
   /* ---- featured product: size boxes + add to bag ---- */
@@ -39,39 +56,6 @@
       H.$('.size', wrap).focus();
       return;
     }
-    H.addToCart(p.id, selected, 1, H.$('#featured .feat__gallery img'));
+    H.addToCart(p.id, selected, 1, main);
   });
-
-  /* ---- lookbook: vertical scroll drives a horizontal strip on large screens ---- */
-  var section = H.$('#lookbook'), track = H.$('#lookTrack');
-  var wide = window.matchMedia('(min-width: 901px)');
-  var active = false, raf = null, shift = 0, travel = 1;
-  // layout is read only on setup / resize / load, never on every scroll frame
-  function measure() {
-    shift = Math.max(0, track.scrollWidth - window.innerWidth);
-    section.style.setProperty('--pin-h', (window.innerHeight + shift) + 'px');
-    travel = Math.max(1, shift);
-  }
-  function frame() {
-    raf = null;
-    var top = section.getBoundingClientRect().top;
-    var progress = Math.min(1, Math.max(0, -top / travel));
-    track.style.transform = 'translate3d(' + (-shift * progress).toFixed(1) + 'px,0,0)';
-  }
-  function kick() { if (active && !raf) raf = requestAnimationFrame(frame); }
-  function setup() {
-    var on = wide.matches && !H.reduceMotion;
-    if (on !== active) {
-      active = on;
-      section.classList.toggle('is-pinned', on);
-      if (!on) { track.style.transform = ''; section.style.removeProperty('--pin-h'); }
-    }
-    if (active) { measure(); kick(); }
-  }
-  window.addEventListener('scroll', kick, { passive: true });
-  window.addEventListener('resize', setup);
-  window.addEventListener('load', setup);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
-  // the pinned strip only matters once it's near the screen: set it up after first paint
-  requestAnimationFrame(function () { setTimeout(setup, 0); });
 })();

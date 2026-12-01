@@ -107,7 +107,6 @@
     ].filter(function (s) { return !!s.url; });
     body.insertAdjacentHTML('afterbegin',
       '<a class="skip-link" href="#main">Skip to content</a>' +
-      '<div class="grain" aria-hidden="true"></div>' +
       '<div class="announce" role="region" aria-label="Announcement"><div class="marquee" aria-hidden="true">' +
         repeat('<span>Delivery all over Pakistan</span><span>Rs. 150 off online payments</span><span>Drop 01 — NOIR</span>', 6) +
       '</div><span class="sr-only">Delivery all over Pakistan. Rs. 150 off online payments. Drop 01 — NOIR.</span></div>' +
@@ -584,7 +583,7 @@
     $: $, $$: $$, el: el, esc: esc, img: img, ICON: ICON,
     Cart: Cart, addToCart: addToCart, openCart: openCart, toast: toast,
     totalsHTML: totalsHTML, productCard: productCard, openModal: openModal, bankBox: bankBox, trustRow: trustRow,
-    initReveal: initReveal, reduceMotion: reduceMotion
+    initReveal: initReveal, reduceMotion: reduceMotion, LOGO_MARK: LOGO_MARK
   };
 
   // page scripts run after this file; reveal/parallax start once they've rendered

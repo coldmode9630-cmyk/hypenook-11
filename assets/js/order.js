@@ -41,7 +41,7 @@
   }
 
   root.innerHTML =
-    '<div class="confirm__check"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F4F0" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
+    '<div class="confirm__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
     st.pill +
     '<h1 class="display h-md" style="margin:22px 0 18px" data-split data-hero>' + st.title + '</h1>' +
     '<p class="lede" style="max-width:60ch">' + st.text + '</p>' +
