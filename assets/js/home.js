@@ -3,6 +3,9 @@
   'use strict';
   var S = window.HN_STORE, H = window.HN;
   if (window.HN_REVIEWS) HN_REVIEWS.renderHome(H.$('#homeReviews'));
+  // collection: one tile per product (NOIR opens on the desk shot, MOCHA on the full-body shot)
+  var start = { 'noir-graphic-oversized-hoodie': 'product2' };
+  H.$('#homeTiles').innerHTML = S.PRODUCTS.map(function (q) { return H.productTile(q, start[q.id]); }).join('');
   var p = S.getProduct('noir-graphic-oversized-hoodie');
   var wrap = H.$('#featSizes'), err = H.$('#featErr'), label = H.$('#featSizeLabel');
   var selected = null;

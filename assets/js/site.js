@@ -226,7 +226,7 @@
     var bodyEl = $('#drawerBody'), foot = $('#drawerFoot');
     $('#drawerCount').textContent = t.itemCount ? '(' + t.itemCount + ')' : '';
     if (!lines.length) {
-      bodyEl.innerHTML = '<div class="empty"><p class="display">Your bag is empty</p><p>Start your story with the NOIR drop.</p></div>';
+      bodyEl.innerHTML = '<div class="empty"><p class="display">Your bag is empty</p><p>Start your story with the Winter ’26 collection.</p></div>';
       foot.innerHTML = '<a class="btn btn--block" href="shop.html"><span class="btn__label">Shop the collection</span>' + ICON.arrow + '</a>';
       return;
     }
@@ -473,14 +473,97 @@
     }
   });
 
-  /* ---------------- product card (shared by home + shop) ---------------- */
+  /* ---------------- photo cycler (home tiles + shop cards) ----------------
+     Desktop: hover swaps to the next photo, then cycles every 1.2s; leaving
+     goes back to the first. Touch: swipe the photos, dots show where you are.
+     Reduced motion: one swap on hover, no auto-cycling. */
+  function photoKeys(p, start) {
+    // main photo first, then the hover photo (NOIR's was always its 3rd image), then the rest
+    var keys = [p.images[0].key], hover = p.hover || (p.images[2] && p.images[2].key);
+    if (hover && hover !== keys[0]) keys.push(hover);
+    p.images.forEach(function (im) { if (keys.indexOf(im.key) === -1) keys.push(im.key); });
+    var s = start ? keys.indexOf(start) : -1;
+    return s > 0 ? keys.slice(s).concat(keys.slice(0, s)) : keys;
+  }
+  function photoTrack(p, keys) {
+    return '<span class="ph__track">' + keys.map(function (k, i) {
+      var im = p.images.filter(function (x) { return x.key === k; })[0];
+      return '<img class="ph__img' + (i ? '' : ' is-on') + '" ' + (i ? 'data-src' : 'loading="lazy" src') + '="' + img(k, true) + '"' +
+        ' alt="' + (i ? '' : esc(im ? im.alt : p.name)) + '" width="800" height="1000" decoding="async" draggable="false">';
+    }).join('') + '</span>';
+  }
+  function photoDots(keys) {
+    return '<span class="ph__dots" aria-hidden="true">' + keys.map(function (k, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</span>';
+  }
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function initPhotos() {
+    $$('[data-ph]').forEach(function (box) {
+      if (box._ph) return; box._ph = true;
+      var track = $('.ph__track', box), imgs = $$('.ph__img', box), dots = $$('.ph__dots i', box);
+      var n = imgs.length, cur = 0, want = -1, timer = null, area = track.closest('a') || box;
+      if (n < 2) return;
+      function load(i) {
+        var im = imgs[(i + n) % n];
+        if (im.hasAttribute('data-src')) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+        return im;
+      }
+      function mark(i) {
+        imgs[cur].classList.remove('is-on'); imgs[i].classList.add('is-on'); cur = i;
+        dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
+      }
+      // fade to photo i only once it has loaded (no flicker), then preload the one after it
+      function show(i) {
+        i = (i + n) % n; var im = load(i);
+        if (!(im.complete && im.naturalWidth)) {
+          want = i;
+          im.addEventListener('load', function () { if (want === i) show(i); }, { once: true });
+          return;
+        }
+        want = -1; mark(i); load(i + 1);
+      }
+      area.addEventListener('mouseenter', function () {
+        if (!canHover.matches) return;
+        clearInterval(timer); show(cur + 1);
+        if (!reduceMotion) timer = setInterval(function () { show(cur + 1); }, 1200);
+      });
+      area.addEventListener('mouseleave', function () {
+        clearInterval(timer); timer = null;
+        if (canHover.matches) show(0);
+      });
+      // touch: the track scrolls sideways (CSS scroll-snap); keep the dots in sync
+      var raf = 0;
+      track.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var i = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+          load(i); load(i + 1);
+          if (i !== cur) mark(i);
+        });
+      }, { passive: true });
+      track.addEventListener('touchstart', function () { load(cur + 1); }, { passive: true });
+      // warm the second photo so the first swap / swipe is instant
+      var warm = function () { setTimeout(function () { load(1); }, 400); };
+      if (doc.readyState === 'complete') warm(); else window.addEventListener('load', warm);
+    });
+  }
+
+  /* home collection tile: one per product, name + price bar at the bottom */
+  function productTile(p, start) {
+    var keys = photoKeys(p, start);
+    return '<div class="tile-wrap" data-ph>' +
+      '<a class="tile mask" href="product.html?id=' + p.id + '">' + photoTrack(p, keys) +
+        '<span class="tile__cap"><span>' + esc(p.name) + '</span><span>' + S.formatPKR(p.price) + '</span></span></a>' +
+      photoDots(keys) + '</div>';
+  }
+
+  /* ---------------- product card (shop + new arrivals) ---------------- */
   function productCard(p, i) {
-    return '<article class="card" data-reveal data-delay="' + (0.08 * (i || 0)) + '">' +
+    var keys = photoKeys(p);
+    return '<article class="card" data-ph data-reveal data-delay="' + (0.08 * (i || 0)) + '">' +
       '<a class="card__media" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + ' — ' + S.formatPKR(p.price) + '">' +
-        (p.isNew ? '<span class="card__badge">New drop</span>' : '') +
-        '<img src="' + img(p.images[0].key, true) + '" alt="' + esc(p.images[0].alt) + '" width="800" height="993" loading="lazy" decoding="async">' +
-        '<img class="alt" src="' + img(p.hover || p.images[2].key, true) + '" alt="" width="800" height="993" loading="lazy" decoding="async" aria-hidden="true">' +
-      '</a>' +
+        (p.isNew ? '<span class="card__badge">New drop</span>' : '') + photoTrack(p, keys) +
+      '</a>' + photoDots(keys) +
       '<div class="card__quick" role="group" aria-label="Quick add ' + esc(p.shortName) + '">' +
         p.sizes.map(function (s) { return '<button type="button" data-quick="' + p.id + '" data-size="' + s + '" aria-label="Add size ' + s + ' to bag">' + s + '</button>'; }).join('') +
       '</div>' +
@@ -491,7 +574,7 @@
   doc.addEventListener('click', function (e) {
     var b = e.target.closest('[data-quick]'); if (!b) return;
     var card = b.closest('.card');
-    addToCart(b.getAttribute('data-quick'), b.getAttribute('data-size'), 1, card && $('.card__media img', card));
+    addToCart(b.getAttribute('data-quick'), b.getAttribute('data-size'), 1, card && ($('.card__media .ph__img.is-on', card) || $('.card__media img', card)));
   });
 
   /* ---------------- boot ---------------- */
@@ -503,10 +586,10 @@
   window.HN = {
     $: $, $$: $$, el: el, esc: esc, img: img, ICON: ICON,
     Cart: Cart, addToCart: addToCart, openCart: openCart, toast: toast,
-    totalsHTML: totalsHTML, productCard: productCard, openModal: openModal, bankBox: bankBox,
+    totalsHTML: totalsHTML, productCard: productCard, productTile: productTile, initPhotos: initPhotos, openModal: openModal, bankBox: bankBox,
     initReveal: initReveal, reduceMotion: reduceMotion
   };
 
   // page scripts run after this file; reveal/parallax start once they've rendered
-  doc.addEventListener('DOMContentLoaded', function () { initReveal(); initParallax(); });
+  doc.addEventListener('DOMContentLoaded', function () { initPhotos(); initReveal(); initParallax(); });
 })();

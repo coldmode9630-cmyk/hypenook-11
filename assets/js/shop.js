@@ -7,7 +7,7 @@
   if (isNew) {
     H.$('#shopTitle').innerHTML = 'New<br>arrivals';
     H.$('#crumbHere').textContent = 'New arrivals';
-    H.$('#shopLede').textContent = 'Fresh from the studio — the latest HypeNook drop.';
+    H.$('#shopLede').textContent = 'The Winter ’26 collection — NOIR and MOCHA, fresh from the studio.';
     document.title = 'New Arrivals — HypeNook';
   }
   H.$(isNew ? '#chipNew' : '#chipAll').setAttribute('aria-current', 'page');
