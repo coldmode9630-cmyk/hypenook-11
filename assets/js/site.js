@@ -115,8 +115,13 @@
         '</div>' +
       '</header>' +
       '<div class="mobile-menu" id="mobileMenu" aria-hidden="true">' +
-        '<nav aria-label="Mobile">' + NAV.map(function (n) { return '<a href="' + n.href + '"><span>' + n.label + '</span></a>'; }).join('') + '</nav>' +
-        '<div class="mobile-menu__foot"><span>' + B.tagline + '</span><span><a href="' + B.instagram + '" target="_blank" rel="noopener">Instagram</a> · <a href="' + B.facebook + '" target="_blank" rel="noopener">Facebook</a> · <a href="' + B.whatsappUrl + '" target="_blank" rel="noopener">WhatsApp</a></span></div>' +
+        '<div class="mobile-menu__main">' +
+          '<nav aria-label="Mobile">' + NAV.map(function (n) {
+            return '<a href="' + n.href + '"' + (current(n) ? ' aria-current="page"' : '') + '><span>' + n.label + '</span><i class="mobile-menu__arrow" aria-hidden="true">→</i></a>';
+          }).join('') + '</nav>' +
+          '<a class="btn btn--ghost mobile-menu__cta" href="shop.html"><span class="btn__label">Shop the Winter ’26 collection</span></a>' +
+        '</div>' +
+        '<div class="mobile-menu__foot"><p>' + B.tagline + '</p><p><a href="' + B.instagram + '" target="_blank" rel="noopener">Instagram</a> · <a href="' + B.facebook + '" target="_blank" rel="noopener">Facebook</a> · <a href="' + B.whatsappUrl + '" target="_blank" rel="noopener">WhatsApp</a></p></div>' +
       '</div>'
     );
 
