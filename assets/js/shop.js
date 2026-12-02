@@ -5,7 +5,7 @@
   var isNew = new URLSearchParams(location.search).get('filter') === 'new';
   var list = S.PRODUCTS.filter(function (p) { return !isNew || p.isNew; });
   if (isNew) {
-    H.$('#shopTitle').innerHTML = 'New<br>arrivals';
+    H.$('#shopTitle').innerHTML = 'New <br class="br-m">arrivals';
     H.$('#crumbHere').textContent = 'New arrivals';
     H.$('#shopLede').textContent = 'The Winter ’26 collection — NOIR and MOCHA, fresh from the studio.';
     document.title = 'New Arrivals — HypeNook';

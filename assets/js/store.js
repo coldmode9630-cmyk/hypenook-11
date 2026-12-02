@@ -53,9 +53,9 @@
       colour: 'Black',
       tagline: 'Some souls only know to their destruction.',
       description:
-        'A heavyweight-look oversized hoodie in deep black. Small chrome NOIR wordmark on the chest; on the back, a full monochrome artwork — a winged statue beneath a full moon, ruined columns and clouds, framed by the NOIR star wordmark and gothic script.',
+        'A heavyweight-look hoodie in deep black. Small chrome NOIR wordmark on the chest; on the back, a full monochrome artwork — a winged statue beneath a full moon, ruined columns and clouds, framed by the NOIR star wordmark and gothic script.',
       details: [
-        'Oversized, relaxed fit with dropped shoulders',
+        'Relaxed fit with dropped shoulders',
         'Drawcord hood with metal-tipped cords',
         'Front kangaroo pocket, ribbed cuffs and hem',
         'NOIR chest print · large back graphic',
@@ -63,6 +63,8 @@
       ],
       // Put your real measurements here (inches) to show them in the size guide.
       // Leave empty and the guide asks customers to message you for exact sizing.
+      fit: 'Relaxed',
+      fitNote: 'Cut relaxed with dropped shoulders. Take your usual size; size down for a closer fit.',
       sizeChart: null, // e.g. { S: { chest: 0, length: 0, sleeve: 0 }, ... }
       images: [
         { key: 'product1', alt: 'Two models in the NOIR hoodie: front chest wordmark and the angel-and-moon back graphic' },
@@ -78,7 +80,7 @@
       sizes: ['M', 'L', 'XL'],
       isNew: true,
       colour: 'Brown (chocolate)',
-      tagline: 'Deep chocolate brown. Chunky silver zip.',
+      tagline: 'Quiet colour. Loud comfort.',
       description:
         'A quarter-zip sweatshirt in deep chocolate brown, with a fold-over collar, a chunky silver metal zipper, dropped shoulders and ribbed cuffs and hem.',
       details: [
