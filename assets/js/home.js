@@ -58,48 +58,9 @@
       '</div>' +
     '</section>';
   }
-  /* ---- "In motion" video (sits between NOIR and MOCHA) ---- */
-  function motionSection() {
-    return '<section class="section wrap" aria-labelledby="motionTitle" style="padding-top:0">' +
-      '<div class="motion">' +
-        '<figure class="motion__media">' +
-          '<div class="motion__frame mask" data-reveal>' +
-            '<video class="motion__video" muted loop playsinline preload="none" poster="assets/video/hypenook-winter26-poster.jpg" ' +
-              'width="720" height="1280" aria-label="The MOCHA Quarter-Zip, worn and styled for winter">' +
-              '<source src="assets/video/hypenook-winter26.webm" type="video/webm">' +
-              '<source src="assets/video/hypenook-winter26.mp4" type="video/mp4">' +
-            '</video>' +
-          '</div>' +
-          '<figcaption class="motion__note">Only the quarter-zip is sold. Shirts, ties, trousers and glasses are styling.</figcaption>' +
-        '</figure>' +
-        '<div class="motion__copy">' +
-          '<p class="eyebrow" data-reveal>Winter ’26 · In motion</p>' +
-          '<h2 class="display h-lg" id="motionTitle" data-split>Mocha, <br class="br-m">made to move</h2>' +
-          '<p class="motion__text" data-reveal>Our chocolate-brown quarter-zip — relaxed fit, metal zip, made for everyday winter.</p>' +
-          '<div data-reveal><a class="btn" href="product.html?id=mocha-quarter-zip-sweatshirt"><span class="btn__label">Shop Mocha</span>' + H.ICON.arrow + '</a></div>' +
-        '</div>' +
-      '</div>' +
-    '</section>';
-  }
   var host = H.$('#homeFeatures');
-  host.outerHTML = productSection(SECTIONS[0]) + motionSection() + productSection(SECTIONS[1]);
+  host.outerHTML = SECTIONS.map(productSection).join('');
 
-  // video: nothing downloads until the section is near the screen; plays while visible, pauses when off screen.
-  // Reduced motion: never autoplays — the poster stays.
-  (function () {
-    var v = H.$('.motion__video'); if (!v) return;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!('IntersectionObserver' in window)) { if (!still.matches) { v.preload = 'auto'; v.autoplay = true; v.load(); } return; }
-    var inView = false;
-    function sync() {
-      if (inView && !still.matches) {
-        if (v.preload === 'none') v.preload = 'auto';
-        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-      } else if (!v.paused) v.pause();
-    }
-    new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '300px 0px' }).observe(v);
-    if (still.addEventListener) still.addEventListener('change', sync);
-  })();
 
   // pick a size, add to bag (same for every section)
   H.$$('[data-feature]').forEach(function (box) {
