@@ -17,9 +17,11 @@
     { id: 'noir-graphic-oversized-hoodie', label: 'Drop 01', title: 'Noir <br class="br-m">hoodie',
       note: 'Unisex · Back graphic', main: 'product1', inset: 'product2', mirror: false },
     { id: 'mocha-quarter-zip-sweatshirt', label: 'Drop 02 · New', title: 'Mocha <br class="br-m"><span class="nowrap">quarter-zip</span>',
-      note: 'Unisex · Metal zip', main: 'quarterzip-1', inset: 'quarterzip-2', mirror: true }
+      note: 'Unisex · Metal zip', main: 'quarterzip-1', inset: 'quarterzip-2', mirror: true },
+    { id: 'intezaar-hoodie', label: 'Drop 03 · New', title: 'Intezaar <br class="br-m">hoodie',
+      note: 'Unisex · Urdu script', main: 'intezaar-1', inset: 'intezaar-3', mirror: false }
   ];
-  var WIDE = { product2: 1192, product3: 1192 };   // full-size widths that differ from the usual 1122px (all photos are 4:5)
+  var WIDE = { product2: 1192, product3: 1192, 'intezaar-1': 1120, 'intezaar-3': 1120 };   // full-size widths that differ from the usual 1122px (all photos are 4:5)
   function picture(p, key, sizes, extra) {
     var w = WIDE[key] || 1122, im = p.images.filter(function (x) { return x.key === key; })[0];
     return '<picture><source type="image/webp" srcset="assets/img/' + key + '-sm.webp 800w, assets/img/' + key + '.webp ' + w + 'w" sizes="' + sizes + '">' +
@@ -41,7 +43,7 @@
         '</div>' +
         '<div class="feature__copy">' +
           '<h3 class="display h-sm feature__name" data-reveal>' + H.esc(p.name) + '</h3>' +
-          '<p class="feature__price" data-reveal>' + S.formatPKR(p.price) + '</p>' +
+          '<p class="feature__price" data-reveal>' + H.priceHTML(p) + '</p>' +
           (p.tagline ? '<p class="feature__quote" data-reveal>“' + H.esc(p.tagline) + '”</p>' : '') +
           '<div data-reveal>' +
             '<div class="opt__label"><span>Select size</span><span class="feat-size-label" style="color:var(--muted)"></span></div>' +

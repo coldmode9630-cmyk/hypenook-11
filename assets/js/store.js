@@ -105,6 +105,36 @@
         { key: 'quarterzip-5', alt: 'Close-up of the MOCHA quarter-zip ribbed hem and cuff in chocolate-brown' },
         { key: 'quarterzip-6', alt: 'Close-up of hands at the silver zipper of the chocolate-brown MOCHA quarter-zip' }
       ]
+    },
+    {
+      id: 'intezaar-hoodie',
+      name: 'INTEZAAR Hoodie',
+      shortName: 'INTEZAAR Hoodie',
+      price: 2750,
+      compareAt: 3150,       // shown struck through; customers pay `price`
+      sizes: SIZES,
+      isNew: true,
+      colour: 'White',
+      tagline: 'Some things are worth the wait.',
+      description:
+        'White hoodie with انتظار (Intezaar — ‘the wait’) in black Urdu script on the chest.',
+      details: [
+        'انتظار (Intezaar) in black Urdu script on the chest',
+        'Hood, front kangaroo pocket',
+        'Dropped shoulders',
+        'Ribbed cuffs and hem',
+        'Unisex — styled on him and her'
+      ],
+      note: 'Only the hoodie is included. Trousers, sneakers and sunglasses are for styling.',
+      sizeChart: null,
+      hover: 'intezaar-2',
+      images: [
+        { key: 'intezaar-1', alt: 'Male model in the white INTEZAAR hoodie with black Urdu script on the chest, full-length view' },
+        { key: 'intezaar-2', alt: 'Two models wearing the white INTEZAAR hoodie, front view' },
+        { key: 'intezaar-3', alt: 'Close-up of the black انتظار (Intezaar) Urdu script on the chest of the white hoodie' },
+        { key: 'intezaar-4', alt: 'Close-up of the hood of the white INTEZAAR hoodie' },
+        { key: 'intezaar-5', alt: 'Close-up of the front kangaroo pocket and ribbed hem of the white INTEZAAR hoodie' }
+      ]
     }
   ];
 

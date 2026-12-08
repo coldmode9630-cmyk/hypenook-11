@@ -400,6 +400,10 @@ input, select, textarea { font: inherit; color: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .editorial--duo { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; }
+.editorial--trio { grid-template-columns: repeat(3, minmax(0, 400px)); justify-content: center; }
+.price-was { font-weight: 400; opacity: 0.6; margin-right: 4px; text-decoration-thickness: 1px; }
+/* tablets: 3 narrow tiles — price goes under the name so the old + new price fit */
+@media (min-width: 561px) and (max-width: 1000px) { .editorial--trio .tile__cap { flex-direction: column; align-items: flex-start; gap: 6px; } }
 .editorial .tile { position: relative; display: block; overflow: hidden; background: var(--ink-3); aspect-ratio: 4 / 5; }
 .editorial .tile picture { display: block; width: 100%; height: 100%; }
 .editorial .tile picture img, .editorial .tile > img { width: 100%; height: 100%; object-fit: cover; }
@@ -414,7 +418,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile--a { grid-column: 1 / -1; }
   .tile__cap { padding: 12px 14px; }
-  .editorial--duo { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
+  .editorial--duo, .editorial--trio { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
 }
 
 /* Photo cycler: stacked photos that fade on hover (desktop) or swipe (touch) */

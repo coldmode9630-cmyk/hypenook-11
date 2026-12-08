@@ -33,7 +33,7 @@
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>' + H.esc(p.shortName) + '</span></nav>' +
       (p.isNew ? '<span class="card__badge" style="position:static;display:inline-block">New drop</span>' : '') +
       '<h1 class="display" data-split data-hero>' + H.esc(p.name).replace('Graphic ', 'Graphic<br>').replace(/^MOCHA Quarter-Zip /, 'MOCHA<br><span style="white-space:nowrap">Quarter-Zip</span><br>') + '</h1>' +
-      '<div class="buybox__price"><span>' + S.formatPKR(p.price) + '</span><small>Rs. 150 off when you pay online</small></div>' +
+      '<div class="buybox__price"><span>' + H.priceHTML(p) + '</span><small>Rs. 150 off when you pay online</small></div>' +
       '<div id="ratingBadge" class="rv-badge-wrap"></div>' +
       (p.tagline ? '<p class="buybox__tag">“' + H.esc(p.tagline) + '”</p>' : '') +
       '<div class="opt"><div class="opt__label"><span>Size <span id="sizeChosen" style="color:var(--muted)"></span></span><button type="button" id="sizeGuideBtn">Size guide</button></div>' +

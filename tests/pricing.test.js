@@ -27,6 +27,13 @@ assert.strictEqual(S.computeTotals([{ id: mocha, size: 'L', qty: 1 }], 'online')
 assert.strictEqual(S.computeTotals([{ id: mocha, size: 'S', qty: 1 }], 'cod').items.length, 0, 'size S is not sold for MOCHA');
 var both = S.computeTotals([{ id: id, size: 'S', qty: 1 }, { id: mocha, size: 'XL', qty: 2 }], 'cod');
 assert.strictEqual(both.subtotal, 2750 + 2 * 2699); assert.strictEqual(both.total, 2750 + 5398 + 299);
+// INTEZAAR hoodie: Rs. 2,750 (was Rs. 3,150 — the old price is display only), sizes S–XL
+var intz = 'intezaar-hoodie';
+assert.ok(S.getProduct(intz), 'INTEZAAR is in the catalog');
+assert.deepStrictEqual(S.getProduct(intz).sizes, ['S', 'M', 'L', 'XL']);
+assert.strictEqual(S.computeTotals([{ id: intz, size: 'M', qty: 1 }], 'cod').total, 2750 + 299);
+assert.strictEqual(S.computeTotals([{ id: intz, size: 'M', qty: 1 }], 'online').total, 2750 + 299 - 150);
+assert.strictEqual(S.computeTotals([{ id: intz, size: 'M', qty: 2, price: 1 }], 'cod').subtotal, 5500, 'price always comes from the catalog');
 S.PRODUCTS.forEach(function (p) {
   p.images.concat(p.hover ? [{ key: p.hover }] : []).forEach(function (im) {
     ['.jpg', '.webp', '-sm.webp'].forEach(function (ext) {

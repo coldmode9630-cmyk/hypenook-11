@@ -553,12 +553,18 @@
     });
   }
 
+  /* price with the old price struck through (only when the catalog sets compareAt) */
+  function priceHTML(p, mult) {
+    var m = mult || 1;
+    return (p.compareAt > p.price ? '<s class="price-was"><span class="sr-only">Was </span>' + S.formatPKR(p.compareAt * m) + '</s> <span class="sr-only">now </span>' : '') + S.formatPKR(p.price * m);
+  }
+
   /* home collection tile: one per product, name + price bar at the bottom */
   function productTile(p, start) {
     var keys = photoKeys(p, start);
     return '<div class="tile-wrap" data-ph>' +
       '<a class="tile mask" href="product.html?id=' + p.id + '">' + photoTrack(p, keys) +
-        '<span class="tile__cap"><span>' + esc(p.name) + '</span><span>' + S.formatPKR(p.price) + '</span></span></a>' +
+        '<span class="tile__cap"><span>' + esc(p.name) + '</span><span>' + priceHTML(p) + '</span></span></a>' +
       photoDots(keys) + '</div>';
   }
 
@@ -573,7 +579,7 @@
         p.sizes.map(function (s) { return '<button type="button" data-quick="' + p.id + '" data-size="' + s + '" aria-label="Add size ' + s + ' to bag">' + s + '</button>'; }).join('') +
       '</div>' +
       '<div class="card__info"><div><h3 class="card__name"><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3><div class="card__sub">' + esc(p.colour) + ' · Sizes ' + p.sizes.join(' / ') + '</div></div>' +
-      '<div class="card__price">' + S.formatPKR(p.price) + '</div></div>' +
+      '<div class="card__price">' + priceHTML(p) + '</div></div>' +
     '</article>';
   }
   doc.addEventListener('click', function (e) {
@@ -591,7 +597,7 @@
   window.HN = {
     $: $, $$: $$, el: el, esc: esc, img: img, ICON: ICON,
     Cart: Cart, addToCart: addToCart, openCart: openCart, toast: toast,
-    totalsHTML: totalsHTML, productCard: productCard, productTile: productTile, initPhotos: initPhotos, openModal: openModal, bankBox: bankBox,
+    totalsHTML: totalsHTML, productCard: productCard, productTile: productTile, priceHTML: priceHTML, initPhotos: initPhotos, openModal: openModal, bankBox: bankBox,
     initReveal: initReveal, reduceMotion: reduceMotion
   };
 
