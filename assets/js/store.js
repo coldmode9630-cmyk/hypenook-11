@@ -77,6 +77,7 @@
       name: 'MOCHA Quarter-Zip Sweatshirt',
       shortName: 'MOCHA Quarter-Zip',
       price: 2699,
+      compareAt: 3199,       // shown struck through; customers pay `price`
       sizes: ['M', 'L', 'XL'],
       isNew: true,
       colour: 'Brown (chocolate)',

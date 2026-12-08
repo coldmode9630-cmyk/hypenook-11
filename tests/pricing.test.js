@@ -22,6 +22,7 @@ assert.strictEqual(S.computeTotals([{ id: id, size: 'M', qty: 1 }], 'bitcoin').d
 var mocha = 'mocha-quarter-zip-sweatshirt';
 assert.ok(S.getProduct(mocha), 'MOCHA is in the catalog');
 assert.deepStrictEqual(S.getProduct(mocha).sizes, ['M', 'L', 'XL']);
+assert.strictEqual(S.getProduct(mocha).compareAt, 3199, 'MOCHA shows Rs. 3,199 struck through');
 assert.strictEqual(S.computeTotals([{ id: mocha, size: 'L', qty: 1 }], 'cod').total, 2699 + 299);
 assert.strictEqual(S.computeTotals([{ id: mocha, size: 'L', qty: 1 }], 'online').total, 2699 + 299 - 150);
 assert.strictEqual(S.computeTotals([{ id: mocha, size: 'S', qty: 1 }], 'cod').items.length, 0, 'size S is not sold for MOCHA');
